@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Navigate Food Malls — Corporate Website
 
-## Getting Started
+Premium corporate website for **Navigate Food Malls**, a Restaurant-as-a-Service platform.
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router), Tailwind CSS v4, shadcn/ui, GSAP + ScrollTrigger, Lenis smooth scroll, Framer Motion.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in the values
+npm run dev                  # http://localhost:3000
+npm run build && npm start   # production
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Pages
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Route        | Page                                                    |
+| ------------ | ------------------------------------------------------- |
+| `/`          | Home                                                    |
+| `/about`     | About Us: story, vision & mission, business model, why Navigate |
+| `/solutions` | Our Solutions: the four service lines                   |
+| `/network`   | Our Network: filterable existing & upcoming projects, brands |
+| `/insights`  | Market / Industry Insights                              |
+| `/partner`   | Partner With Us: separate brand / landlord / investor enquiry forms |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing content
 
-## Learn More
+**All copy, figures, images and projects live in [`src/content/site.ts`](src/content/site.ts).**
+Search that file for `TODO(client)` to find placeholders that still need real details:
 
-To learn more about Next.js, take a look at the following resources:
+- Project names, locations and photos (`projects`)
+- Partner brand names and logos (`partnerBrands`). While it's empty, the site shows restaurant formats instead.
+- Contact email, phone, address, social links
+- Key highlight figures
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Photos live in `public/images/`. They are royalty-free Unsplash placeholders; replace them with Navigate's own photography (keep the same file name, or update the path in `site.ts`).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Environment variables
 
-## Deploy on Vercel
+| Variable                      | Purpose                                             |
+| ----------------------------- | --------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`        | Canonical URL for SEO, sitemap and Open Graph       |
+| `NEXT_PUBLIC_GA_ID`           | Google Analytics 4 ID. GA loads only when set        |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp number, digits with country code           |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Enquiries
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Forms post to `src/app/api/enquiry/route.ts`, which validates each submission (with a spam honeypot) and logs it.
+To get enquiries by email or in a CRM, connect a provider such as Resend, SendGrid or SMTP at the `TODO` in that file.
+
+## Motion system
+
+- `components/providers/smooth-scroll.tsx`: Lenis, driven by the GSAP ticker and synced with ScrollTrigger
+- `components/providers/page-transition.tsx`: curtain page transitions and the intro preloader (`TransitionLink` triggers them)
+- `components/motion/scroll.tsx`: parallax images, scroll-scrubbed text, counters, velocity marquee
+- `components/motion/reveal.tsx`: Framer Motion text and element reveals
+- Home "How it works" section: GSAP pinned horizontal scroll (desktop)
+
+All motion respects `prefers-reduced-motion`.
