@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import { about } from "@/content/site"
 import { CtaBand, PageHero, SectionHeading } from "@/components/sections/shared"
-import { DrawLine, FadeIn, RevealText, Stagger, StaggerItem } from "@/components/motion/reveal"
-import { ParallaxImage } from "@/components/motion/scroll"
+import { FadeIn, RevealText, Stagger, StaggerItem } from "@/components/motion/reveal"
 import { Eyebrow } from "@/components/ui-kit"
 import { ModelFlow } from "@/components/sections/model-flow"
 import { SplitExpandShowcase } from "@/components/sections/split-expand-showcase"
+import { WhyNavigateShowcase } from "@/components/sections/why-navigate-showcase"
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -78,6 +79,17 @@ export default function AboutPage() {
           <div className="lg:col-span-5">
             <Eyebrow index="05" className="mb-6 text-taupe">{about.advantage.eyebrow}</Eyebrow>
             <RevealText text={about.advantage.title} accent={["design."]} className="display fs-d3" />
+            <FadeIn delay={0.12} className="mt-8">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-sand">
+                <Image
+                  src="/images/navigate-sustainable-asset.jpg"
+                  alt="Sustainable solar-equipped highway food mall destination at golden hour"
+                  fill
+                  sizes="(min-width:1024px) 40vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            </FadeIn>
           </div>
           <div className="space-y-5 text-lg leading-relaxed text-ink/75 lg:col-span-6 lg:col-start-7">
             {about.advantage.paragraphs.map((p, i) => (
@@ -99,30 +111,11 @@ export default function AboutPage() {
       </section>
 
       {/* Why Navigate */}
-      <section className="bg-sand/60 py-28 lg:py-40">
-        <div className="container-x grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-32">
-              <SectionHeading index="07" eyebrow={about.why.eyebrow} title={about.why.title} accent={["Every", "layer"]} />
-              <ParallaxImage src="/images/dal-naan.jpg" alt="Dal, naan and rice served in a steel thali" className="mt-12 hidden aspect-[4/3] w-full lg:block" sizes="40vw" />
-            </div>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            {about.why.reasons.map((r, i) => (
-              <FadeIn key={r.title} className="py-10">
-                <DrawLine />
-                <div className="mt-10 grid grid-cols-[3.5rem_1fr] gap-4">
-                  <span className="text-sm font-semibold text-brand">0{i + 1}</span>
-                  <div>
-                    <h3 className="fs-h3 font-medium tracking-tight">{r.title}</h3>
-                    <p className="mt-3 max-w-md leading-relaxed text-taupe">{r.body}</p>
-                  </div>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
+      <WhyNavigateShowcase
+        eyebrow={about.why.eyebrow}
+        title={about.why.title}
+        reasons={about.why.reasons}
+      />
 
       <CtaBand />
     </>

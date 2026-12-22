@@ -197,7 +197,7 @@ export const modelFlow = {
       key: "guest",
       role: "The guest",
       title: "Travellers & Diners",
-      image: "/images/restaurant-above.jpg",
+      image: "/images/navigate-travellers-diners.jpg",
       gives: "Footfall and repeat loyalty",
       gets: "Trusted brands, hygiene and great food on every journey",
     },

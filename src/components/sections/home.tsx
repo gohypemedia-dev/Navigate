@@ -192,7 +192,20 @@ export function Statement() {
     <section className="container-x py-28 lg:py-44">
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-3">
-          <Eyebrow index="01" className="text-taupe">Who we are</Eyebrow>
+          <FadeIn className="max-w-[240px]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-sand">
+              <Image
+                src="/images/navigate-invest-plan.jpg"
+                alt="Navigate Food Malls site planning and architectural model"
+                fill
+                sizes="240px"
+                className="object-cover"
+              />
+            </div>
+            <p className="mt-3 text-xs font-medium tracking-wide text-taupe">
+              Bengaluru · Est. 2017
+            </p>
+          </FadeIn>
         </div>
         <div className="lg:col-span-9">
           <ScrubText
