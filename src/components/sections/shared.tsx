@@ -2,7 +2,9 @@
 
 import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
+import { createPortal } from "react-dom"
 import { AnimatePresence, motion } from "framer-motion"
+import { useLenis } from "lenis/react"
 import { ArrowDown, ArrowUpRight, MapPin, Ruler, X } from "lucide-react"
 import { gsap, useGSAP } from "@/lib/gsap"
 import { cn } from "@/lib/utils"
@@ -120,19 +122,22 @@ export function SectionHeading({
 
 export function ProjectCard({ project, className, tall }: { project: Project; className?: string; tall?: boolean }) {
   const [open, setOpen] = useState(false)
+  const lenis = useLenis()
 
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false)
     }
+    lenis?.stop()
     document.body.style.overflow = "hidden"
     window.addEventListener("keydown", onKey)
     return () => {
+      lenis?.start()
       document.body.style.overflow = ""
       window.removeEventListener("keydown", onKey)
     }
-  }, [open])
+  }, [open, lenis])
 
   return (
     <>
@@ -185,26 +190,30 @@ export function ProjectCard({ project, className, tall }: { project: Project; cl
         </div>
       </article>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setOpen(false)}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/75 p-4 backdrop-blur-sm sm:p-6"
-            role="dialog"
-            aria-modal="true"
-            aria-label={project.name}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 24, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.98 }}
-              transition={{ duration: 0.35, ease: EASE }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90svh] w-full max-w-2xl overflow-y-auto rounded-sm bg-paper text-ink shadow-2xl"
-            >
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {open && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setOpen(false)}
+                data-lenis-prevent
+                className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/75 p-4 backdrop-blur-sm sm:p-6"
+                role="dialog"
+                aria-modal="true"
+                aria-label={project.name}
+              >
+                <motion.div
+                  initial={{ opacity: 0, y: 24, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 12, scale: 0.98 }}
+                  transition={{ duration: 0.35, ease: EASE }}
+                  onClick={(e) => e.stopPropagation()}
+                  data-lenis-prevent
+                  className="relative max-h-[90svh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-sm bg-paper text-ink shadow-2xl"
+                >
               <button
                 type="button"
                 onClick={() => setOpen(false)}
@@ -277,10 +286,12 @@ export function ProjectCard({ project, className, tall }: { project: Project; cl
                   </ArrowLink>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </>
   )
 }

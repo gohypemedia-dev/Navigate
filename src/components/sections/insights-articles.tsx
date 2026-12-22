@@ -2,7 +2,9 @@
 
 import Image from "next/image"
 import { useEffect, useState } from "react"
+import { createPortal } from "react-dom"
 import { AnimatePresence, motion } from "framer-motion"
+import { useLenis } from "lenis/react"
 import { ArrowUpRight, X } from "lucide-react"
 import { insights } from "@/content/site"
 import { FadeIn, RevealText, Stagger, StaggerItem } from "@/components/motion/reveal"
@@ -14,19 +16,22 @@ type Article = (typeof insights.articles)[number]
 export function InsightsArticles() {
   const [selected, setSelected] = useState<Article | null>(null)
   const [featured, ...rest] = insights.articles
+  const lenis = useLenis()
 
   useEffect(() => {
     if (!selected) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSelected(null)
     }
+    lenis?.stop()
     document.body.style.overflow = "hidden"
     window.addEventListener("keydown", onKey)
     return () => {
+      lenis?.start()
       document.body.style.overflow = ""
       window.removeEventListener("keydown", onKey)
     }
-  }, [selected])
+  }, [selected, lenis])
 
   return (
     <>
@@ -111,26 +116,30 @@ export function InsightsArticles() {
       </section>
 
       {/* Article reader modal */}
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelected(null)}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/75 p-4 backdrop-blur-sm sm:p-6"
-            role="dialog"
-            aria-modal="true"
-            aria-label={selected.title}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 28, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.98 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90svh] w-full max-w-3xl overflow-y-auto rounded-sm bg-paper text-ink shadow-2xl"
-            >
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {selected && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setSelected(null)}
+                data-lenis-prevent
+                className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/75 p-4 backdrop-blur-sm sm:p-6"
+                role="dialog"
+                aria-modal="true"
+                aria-label={selected.title}
+              >
+                <motion.div
+                  initial={{ opacity: 0, y: 28, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 16, scale: 0.98 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  onClick={(e) => e.stopPropagation()}
+                  data-lenis-prevent
+                  className="relative max-h-[90svh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-sm bg-paper text-ink shadow-2xl"
+                >
               <button
                 type="button"
                 onClick={() => setSelected(null)}
@@ -168,10 +177,12 @@ export function InsightsArticles() {
                   </ArrowLink>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </>
   )
 }
