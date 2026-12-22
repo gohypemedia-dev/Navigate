@@ -113,7 +113,7 @@ export const home = {
         no: "05",
         title: "Brand Operates, We Maintain",
         body: "Partner brands run day-to-day restaurant operations from the premises while Navigate maintains the property and infrastructure.",
-        image: "/images/landmark-night-aerial.jpg",
+        image: "/images/navigate-travellers-diners.jpg",
       },
     ],
   },
