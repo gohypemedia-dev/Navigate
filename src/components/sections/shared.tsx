@@ -1,9 +1,9 @@
 "use client"
 
 import Image from "next/image"
-import { useRef } from "react"
-import { motion } from "framer-motion"
-import { ArrowDown } from "lucide-react"
+import { useEffect, useRef, useState } from "react"
+import { AnimatePresence, motion } from "framer-motion"
+import { ArrowDown, ArrowUpRight, MapPin, Ruler, X } from "lucide-react"
 import { gsap, useGSAP } from "@/lib/gsap"
 import { cn } from "@/lib/utils"
 import { formats, partnerBrands, type Project } from "@/content/site"
@@ -119,38 +119,169 @@ export function SectionHeading({
 /* ------------------------------------------------------------------ */
 
 export function ProjectCard({ project, className, tall }: { project: Project; className?: string; tall?: boolean }) {
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false)
+    }
+    document.body.style.overflow = "hidden"
+    window.addEventListener("keydown", onKey)
+    return () => {
+      document.body.style.overflow = ""
+      window.removeEventListener("keydown", onKey)
+    }
+  }, [open])
+
   return (
-    <article className={cn("group relative", className)}>
-      <div className={cn("relative overflow-hidden bg-sand", tall ? "aspect-[3/4]" : "aspect-[4/3]")}>
-        <Image
-          src={project.image}
-          alt={project.name}
-          fill
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-[1.06]"
-        />
-        <div className="absolute inset-0 bg-ink/0 transition-colors duration-700 group-hover:bg-ink/20" />
-        <div className="absolute top-4 left-4 flex gap-2">
+    <>
+      <article
+        role="button"
+        tabIndex={0}
+        onClick={() => setOpen(true)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault()
+            setOpen(true)
+          }
+        }}
+        className={cn("group relative cursor-pointer text-left", className)}
+      >
+        <div className={cn("relative overflow-hidden bg-sand", tall ? "aspect-[3/4]" : "aspect-[4/3]")}>
+          <Image
+            src={project.image}
+            alt={project.name}
+            fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-[1.06]"
+          />
+          <div className="absolute inset-0 bg-ink/0 transition-colors duration-700 group-hover:bg-ink/20" />
+          <div className="absolute top-4 left-4 flex gap-2">
+            <span
+              className={cn(
+                "rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.18em] uppercase backdrop-blur-md",
+                project.status === "Operational" ? "bg-paper/85 text-ink" : "bg-brand/90 text-paper"
+              )}
+            >
+              {project.status}
+            </span>
+          </div>
           <span
-            className={cn(
-              "rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.18em] uppercase backdrop-blur-md",
-              project.status === "Operational" ? "bg-paper/85 text-ink" : "bg-brand/90 text-paper"
-            )}
+            aria-hidden
+            className="absolute right-4 bottom-4 flex size-9 items-center justify-center rounded-full bg-paper/90 text-ink opacity-0 shadow-md backdrop-blur transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 translate-y-2"
           >
-            {project.status}
+            <ArrowUpRight className="size-4" />
           </span>
         </div>
-      </div>
-      <div className="flex items-start justify-between gap-4 pt-5">
-        <div>
-          <h3 className="text-lg font-semibold tracking-tight">{project.name}</h3>
-          <p className="mt-1 text-sm text-taupe">{project.location}</p>
+        <div className="flex items-start justify-between gap-4 pt-5">
+          <div>
+            <h3 className="text-lg font-semibold tracking-tight transition-colors group-hover:text-brand">{project.name}</h3>
+            <p className="mt-1 text-sm text-taupe">{project.location}</p>
+          </div>
+          <span className="mt-1 shrink-0 border-b border-current/30 pb-0.5 text-[11px] font-semibold tracking-[0.2em] text-taupe uppercase">
+            {project.model}
+          </span>
         </div>
-        <span className="mt-1 shrink-0 border-b border-current/30 pb-0.5 text-[11px] font-semibold tracking-[0.2em] text-taupe uppercase">
-          {project.model}
-        </span>
-      </div>
-    </article>
+      </article>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/75 p-4 backdrop-blur-sm sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-label={project.name}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.98 }}
+              transition={{ duration: 0.35, ease: EASE }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-h-[90svh] w-full max-w-2xl overflow-y-auto rounded-sm bg-paper text-ink shadow-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close location details"
+                className="absolute top-4 right-4 z-10 flex size-10 items-center justify-center rounded-full bg-paper/90 text-ink shadow-md backdrop-blur transition-colors hover:bg-ink hover:text-paper"
+              >
+                <X className="size-5" />
+              </button>
+
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-sand">
+                <Image
+                  src={project.image}
+                  alt={project.name}
+                  fill
+                  sizes="(min-width: 768px) 672px, 100vw"
+                  className="object-cover"
+                />
+                <div className="absolute top-4 left-4 flex gap-2">
+                  <span
+                    className={cn(
+                      "rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.18em] uppercase backdrop-blur-md",
+                      project.status === "Operational" ? "bg-paper/90 text-ink" : "bg-brand text-paper"
+                    )}
+                  >
+                    {project.status}
+                  </span>
+                  <span className="rounded-full bg-ink/75 px-3 py-1 text-[10px] font-semibold tracking-[0.18em] text-paper uppercase backdrop-blur-md">
+                    {project.model}
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-6 sm:p-8">
+                <h2 className="display fs-d3 leading-[1.08]">{project.name}</h2>
+                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-taupe">
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="size-4 text-brand" /> {project.location}
+                  </span>
+                  {project.footprint && (
+                    <span className="inline-flex items-center gap-1.5">
+                      <Ruler className="size-4 text-brand" /> {project.footprint}
+                    </span>
+                  )}
+                </div>
+
+                {project.summary && (
+                  <p className="mt-6 text-base leading-relaxed text-ink/80">{project.summary}</p>
+                )}
+
+                {project.facilities && project.facilities.length > 0 && (
+                  <div className="mt-6 border-t border-ink/10 pt-5">
+                    <p className="text-xs font-semibold tracking-[0.16em] text-taupe uppercase">Key highlights</p>
+                    <ul className="mt-3 grid grid-cols-1 gap-2.5 text-sm font-medium sm:grid-cols-2">
+                      {project.facilities.map((item) => (
+                        <li key={item} className="flex items-center gap-2.5">
+                          <span className="size-1.5 rounded-full bg-brand" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-ink/15 pt-6">
+                  <p className="text-xs text-taupe">
+                    Full address &amp; brand roster shared on enquiry.
+                  </p>
+                  <ArrowLink href="/partner?type=brand" variant="dark">
+                    Enquire for this site
+                  </ArrowLink>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   )
 }
 

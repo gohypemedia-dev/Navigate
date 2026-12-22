@@ -106,16 +106,20 @@ export default function PartnerPage() {
                     <p className="eyebrow mb-2 text-taupe">Email</p>
                     <a className="link-underline text-lg font-medium" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
                   </div>
-                  <div>
-                    <p className="eyebrow mb-2 text-taupe">Phone</p>
-                    <a className="link-underline text-lg font-medium" href={`tel:${site.contact.phone.replace(/\s/g, "")}`}>{site.contact.phone}</a>
-                  </div>
-                  <div>
-                    <p className="eyebrow mb-2 text-taupe">WhatsApp</p>
-                    <a className="link-underline text-lg font-medium" href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noreferrer">
-                      Chat with our team
-                    </a>
-                  </div>
+                  {!/00000/.test(site.contact.phone) && (
+                    <div>
+                      <p className="eyebrow mb-2 text-taupe">Phone</p>
+                      <a className="link-underline text-lg font-medium" href={`tel:${site.contact.phone.replace(/\s/g, "")}`}>{site.contact.phone}</a>
+                    </div>
+                  )}
+                  {!/^910{6,}$|^0+$/.test(site.contact.whatsapp.replace(/\D/g, "")) && (
+                    <div>
+                      <p className="eyebrow mb-2 text-taupe">WhatsApp</p>
+                      <a className="link-underline text-lg font-medium" href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noreferrer">
+                        Chat with our team
+                      </a>
+                    </div>
+                  )}
                 </div>
               </FadeIn>
             </div>

@@ -23,6 +23,9 @@ export function Footer() {
     { scope: wrap }
   )
 
+  const hasRealPhone = !/00000/.test(site.contact.phone)
+  const activeSocial = site.social.filter((s) => s.href && s.href !== "#")
+
   return (
     <footer ref={wrap} className="relative overflow-hidden bg-ink text-paper">
       <div ref={inner} className="will-change-transform">
@@ -53,20 +56,24 @@ export function Footer() {
               <p className="eyebrow mb-5 text-paper/40">Contact</p>
               <ul className="space-y-3 text-paper/80">
                 <li><a className="link-underline break-all hover:text-paper" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
-                <li><a className="link-underline hover:text-paper" href={`tel:${site.contact.phone.replace(/\s/g, "")}`}>{site.contact.phone}</a></li>
+                {hasRealPhone && (
+                  <li><a className="link-underline hover:text-paper" href={`tel:${site.contact.phone.replace(/\s/g, "")}`}>{site.contact.phone}</a></li>
+                )}
                 <li>{site.contact.address}</li>
               </ul>
             </div>
-            <div>
-              <p className="eyebrow mb-5 text-paper/40">Follow</p>
-              <ul className="space-y-3">
-                {site.social.map((s) => (
-                  <li key={s.label}>
-                    <a href={s.href} target="_blank" rel="noreferrer" className="link-underline text-paper/80 hover:text-paper">{s.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {activeSocial.length > 0 && (
+              <div>
+                <p className="eyebrow mb-5 text-paper/40">Follow</p>
+                <ul className="space-y-3">
+                  {activeSocial.map((s) => (
+                    <li key={s.label}>
+                      <a href={s.href} target="_blank" rel="noreferrer" className="link-underline text-paper/80 hover:text-paper">{s.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
 

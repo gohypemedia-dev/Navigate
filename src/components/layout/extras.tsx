@@ -12,14 +12,17 @@ export function ScrollProgress() {
   return <motion.div aria-hidden style={{ scaleX }} className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-brand" />
 }
 
-/** Floating WhatsApp shortcut. */
+/** Floating WhatsApp shortcut — hidden automatically until a real number is configured. */
 export function WhatsAppButton() {
   const { scrollY } = useScroll()
   const [visible, setVisible] = useState(false)
   // appear once the visitor has scrolled past the hero, so it never covers hero CTAs
   useMotionValueEvent(scrollY, "change", (y) => setVisible(y > 500))
 
-  const href = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(
+  const digits = site.contact.whatsapp.replace(/\D/g, "")
+  if (!digits || /^910{6,}$|^0+$/.test(digits)) return null
+
+  const href = `https://wa.me/${digits}?text=${encodeURIComponent(
     "Hello Navigate Food Malls, I'd like to discuss a partnership."
   )}`
   return (

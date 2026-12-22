@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import { insights } from "@/content/site"
 import { CtaBand, PageHero, SectionHeading } from "@/components/sections/shared"
-import { FadeIn, RevealText, Stagger, StaggerItem } from "@/components/motion/reveal"
-import { ParallaxImage } from "@/components/motion/scroll"
+import { InsightsArticles } from "@/components/sections/insights-articles"
+import { FadeIn, Stagger, StaggerItem } from "@/components/motion/reveal"
 import { Eyebrow } from "@/components/ui-kit"
 
 export const metadata: Metadata = {
@@ -13,7 +12,6 @@ export const metadata: Metadata = {
 }
 
 export default function InsightsPage() {
-  const [featured, ...rest] = insights.articles
   return (
     <>
       <PageHero {...insights.hero} />
@@ -27,48 +25,7 @@ export default function InsightsPage() {
         </div>
       </section>
 
-      {/* Featured */}
-      <section className="container-x pb-24">
-        <article className="group grid gap-10 border-t border-ink/15 pt-10 lg:grid-cols-12 lg:items-end">
-          <ParallaxImage src={featured.image} alt="" reveal className="aspect-[16/10] w-full lg:col-span-7" sizes="(min-width:1024px) 60vw, 100vw" />
-          <div className="lg:col-span-5 lg:pl-6">
-            <p className="eyebrow mb-6 flex gap-4 text-taupe">
-              <span className="text-brand">{featured.tag}</span>
-              <span>{featured.readTime}</span>
-            </p>
-            <RevealText text={featured.title} as="h2" className="display fs-d3 leading-[1.02]" />
-            <FadeIn delay={0.1}>
-              <p className="mt-6 text-lg leading-relaxed text-ink/70">{featured.excerpt}</p>
-            </FadeIn>
-          </div>
-        </article>
-      </section>
-
-      <section className="container-x pb-28 lg:pb-40">
-        <Stagger className="grid gap-x-6 gap-y-16 md:grid-cols-3">
-          {rest.map((a) => (
-            <StaggerItem key={a.title}>
-              <article className="group">
-                <div className="relative aspect-[4/3] overflow-hidden bg-sand">
-                  <Image
-                    src={a.image}
-                    alt=""
-                    fill
-                    sizes="(min-width:768px) 33vw, 100vw"
-                    className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-[1.06]"
-                  />
-                </div>
-                <p className="eyebrow mt-6 flex gap-4 text-taupe">
-                  <span className="text-brand">{a.tag}</span>
-                  <span>{a.readTime}</span>
-                </p>
-                <h3 className="mt-4 text-2xl leading-tight font-semibold tracking-tight">{a.title}</h3>
-                <p className="mt-3 leading-relaxed text-taupe">{a.excerpt}</p>
-              </article>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </section>
+      <InsightsArticles />
 
       {/* Market themes */}
       <section className="bg-ink py-20 text-paper sm:py-28 lg:py-36">
