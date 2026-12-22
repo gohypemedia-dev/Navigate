@@ -125,12 +125,12 @@ export function HomeHero() {
 
         {/* bottom slide indicator — active title right next to 4 slim dashes */}
         <motion.div
-          className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end sm:gap-4"
+          className="mt-6 flex flex-row items-center justify-between gap-3 sm:justify-end sm:gap-4"
           initial={{ opacity: 0, y: 12 }}
           animate={ready ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.9, ease: EASE, delay: 1.05 }}
         >
-            <div className="relative h-5 min-w-[220px] overflow-hidden sm:text-right">
+            <div className="relative h-5 min-w-0 flex-1 overflow-hidden sm:min-w-[220px] sm:flex-none sm:text-right">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.p
                   key={active}
