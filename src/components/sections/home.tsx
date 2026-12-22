@@ -94,104 +94,89 @@ export function HomeHero() {
         <div className="grain absolute inset-0 z-[3]" />
       </div>
 
-      <div ref={content} className="container-x relative z-10 flex flex-1 flex-col justify-end pt-36 pb-10 sm:pb-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={ready ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 1, ease: EASE, delay: 0.3 }}
-        >
-          <Eyebrow className="mb-8 text-paper/80">{hero.eyebrow}</Eyebrow>
-        </motion.div>
-
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-          <h1 className="display fs-hero leading-[0.9]">
-            {hero.title.map((line, i) => (
-              <RevealText
-                key={line}
-                as="span"
-                text={line}
-                trigger="ready"
-                delay={0.35 + i * 0.12}
-                className="block"
-                wordClassName={line === hero.accentWord ? "serif-accent pr-2" : undefined}
-              />
-            ))}
-          </h1>
-
-          {/* slide indicators — click to jump */}
-          <motion.ul
-            className="flex gap-2 lg:w-[300px] lg:flex-col lg:gap-0"
-            initial={{ opacity: 0, x: 20 }}
-            animate={ready ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 1, ease: EASE, delay: 1 }}
-            aria-label="Banner slides"
-          >
-            {slides.map((slide, i) => {
-              const isActive = i === active
-              return (
-                <li key={slide.image} className="flex-1 lg:flex-none">
-                  <button
-                    type="button"
-                    onClick={() => goTo(i)}
-                    aria-label={`Show slide ${i + 1}: ${slide.label}`}
-                    aria-current={isActive}
-                    className="group block w-full py-2 text-left lg:py-2.5"
-                  >
-                    <span
-                      className={cn(
-                        "hidden items-baseline gap-3 pb-2 text-[13px] font-medium transition-colors duration-500 lg:flex",
-                        isActive ? "text-paper" : "text-paper/45 group-hover:text-paper/80"
-                      )}
-                    >
-                      <span className="text-[10px] tracking-[0.2em] opacity-60">0{i + 1}</span>
-                      {slide.label}
-                    </span>
-                    <span className="relative block h-[2px] w-full overflow-hidden bg-paper/20">
-                      {isActive && ready && (
-                        <motion.span
-                          key={`${active}-progress`}
-                          className="absolute inset-0 origin-left bg-paper"
-                          initial={{ scaleX: 0 }}
-                          animate={{ scaleX: 1 }}
-                          transition={{ duration: hero.slideDuration, ease: "linear" }}
-                        />
-                      )}
-                    </span>
-                  </button>
-                </li>
-              )
-            })}
-          </motion.ul>
-        </div>
+      <div ref={content} className="container-x relative z-10 flex flex-1 flex-col justify-end pt-24 pb-8 sm:pt-32 sm:pb-10 lg:pt-36 lg:pb-12">
+        <h1 className="display fs-hero leading-[0.95] lg:leading-[0.9]">
+          {hero.title.map((line, i) => (
+            <RevealText
+              key={line}
+              as="span"
+              text={line}
+              trigger="ready"
+              delay={0.35 + i * 0.12}
+              className="block"
+              wordClassName={line === hero.accentWord ? "serif-accent pr-2" : undefined}
+            />
+          ))}
+        </h1>
 
         <motion.div
-          className="mt-8 grid gap-6 border-t border-paper/20 pt-6 md:grid-cols-12 md:items-end"
+          className="mt-5 grid gap-5 border-t border-paper/20 pt-5 sm:mt-8 sm:gap-6 sm:pt-6 md:grid-cols-12 md:items-end"
           initial={{ opacity: 0, y: 30 }}
           animate={ready ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1.2, ease: EASE, delay: 0.9 }}
         >
           <div className="md:col-span-6">
-            {/* caption of the current slide */}
-            <div className="relative mb-3 h-5 overflow-hidden lg:hidden">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.p
-                  key={active}
-                  className="eyebrow absolute text-paper/70"
-                  initial={{ y: "100%" }}
-                  animate={{ y: "0%" }}
-                  exit={{ y: "-100%" }}
-                  transition={{ duration: 0.5, ease: EASE }}
-                >
-                  0{active + 1} — {slides[active].label}
-                </motion.p>
-              </AnimatePresence>
-            </div>
             <p className="max-w-md text-base leading-relaxed text-paper/80 md:text-lg">{hero.lead}</p>
           </div>
           <div className="flex flex-wrap gap-3 md:col-span-6 md:justify-end">
-            <ArrowLink href="/partner" variant="light">Partner With Us</ArrowLink>
             <ArrowLink href="/network" variant="outline-light">Explore the Network</ArrowLink>
           </div>
+        </motion.div>
+
+        {/* bottom slide indicator — active title right next to 4 slim dashes */}
+        <motion.div
+          className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end sm:gap-4"
+          initial={{ opacity: 0, y: 12 }}
+          animate={ready ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.9, ease: EASE, delay: 1.05 }}
+        >
+            <div className="relative h-5 min-w-[220px] overflow-hidden sm:text-right">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.p
+                  key={active}
+                  className="text-xs font-medium tracking-[0.06em] text-paper/80"
+                  initial={{ y: "100%", opacity: 0 }}
+                  animate={{ y: "0%", opacity: 1 }}
+                  exit={{ y: "-100%", opacity: 0 }}
+                  transition={{ duration: 0.4, ease: EASE }}
+                >
+                  {slides[active].label}
+                </motion.p>
+              </AnimatePresence>
+            </div>
+            <ul className="flex items-center gap-2" aria-label="Banner slides">
+              {slides.map((slide, i) => {
+                const isActive = i === active
+                return (
+                  <li key={slide.image}>
+                    <button
+                      type="button"
+                      onClick={() => goTo(i)}
+                      aria-label={`Show slide ${i + 1}: ${slide.label}`}
+                      aria-current={isActive}
+                      className="group block py-1.5"
+                    >
+                      <span
+                        className={cn(
+                          "relative block h-[2px] overflow-hidden rounded-full bg-paper/30 transition-[width,background-color] duration-500 group-hover:bg-paper/60",
+                          isActive ? "w-12" : "w-6"
+                        )}
+                      >
+                        {isActive && ready && (
+                          <motion.span
+                            key={`${active}-progress`}
+                            className="absolute inset-0 origin-left bg-paper"
+                            initial={{ scaleX: 0 }}
+                            animate={{ scaleX: 1 }}
+                            transition={{ duration: hero.slideDuration, ease: "linear" }}
+                          />
+                        )}
+                      </span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
         </motion.div>
       </div>
     </section>
@@ -234,15 +219,25 @@ export function Concept() {
       <div className="container-x grid gap-16 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5 lg:pt-10">
           <Eyebrow index="02" className="mb-8 text-taupe">{concept.eyebrow}</Eyebrow>
-          <h2 className="display fs-d2">
-            <RevealText as="span" text={concept.title} className="block" />
-            <RevealText as="span" text={concept.titleAccent} className="block text-brand" wordClassName="serif-accent" delay={0.15} />
+          <h2 className="display whitespace-nowrap text-[1.45rem] sm:whitespace-normal sm:fs-d2">
+            <RevealText as="span" text={concept.title} className="inline mr-1.5 lg:mr-0 lg:block" />
+            <RevealText as="span" text={concept.titleAccent} className="inline text-brand lg:block" wordClassName="serif-accent" delay={0.15} />
           </h2>
+          {/* mobile photo directly after title */}
+          <div className="mt-8 lg:hidden">
+            <ParallaxImage
+              src={concept.image}
+              alt="Navigate Food Malls flagship highway restaurant destination"
+              reveal
+              className="aspect-[16/10] w-full rounded-sm"
+              sizes="100vw"
+            />
+          </div>
           <FadeIn delay={0.1}>
-            <p className="mt-10 max-w-md text-lg leading-relaxed text-ink/75">{concept.body}</p>
+            <p className="mt-8 max-w-md text-lg leading-relaxed text-ink/75 lg:mt-10">{concept.body}</p>
           </FadeIn>
 
-          <Stagger className="mt-14 space-y-0">
+          <Stagger className="mt-10 space-y-0 lg:mt-14">
             {concept.points.map((p, i) => (
               <StaggerItem key={p.title} className="grid grid-cols-[3rem_1fr] gap-4 border-t border-ink/15 py-6">
                 <span className="text-xs font-semibold text-taupe">0{i + 1}</span>
@@ -255,11 +250,11 @@ export function Concept() {
           </Stagger>
         </div>
 
-        <div className="relative lg:col-span-6 lg:col-start-7">
-          <ParallaxImage src={concept.image} alt="A professional restaurant kitchen" reveal className="aspect-[4/5] w-full" sizes="(min-width:1024px) 50vw, 100vw" />
+        <div className="relative hidden lg:col-span-6 lg:col-start-7 lg:block">
+          <ParallaxImage src={concept.image} alt="Navigate Food Malls flagship highway restaurant destination" reveal className="aspect-[4/5] w-full" sizes="(min-width:1024px) 50vw, 100vw" />
           <ParallaxImage
             src={concept.imageSecondary}
-            alt="A restaurant bar counter"
+            alt="Aerial night view of an operational Navigate Food Malls destination"
             speed={20}
             className="absolute -bottom-16 -left-6 hidden aspect-square w-[42%] border-[10px] border-paper shadow-2xl sm:block lg:-left-24"
             sizes="25vw"
@@ -287,8 +282,8 @@ export function Highlights() {
         <div className="grid grid-cols-2 lg:grid-cols-4">
           {home.highlights.map((h, i) => (
             <FadeIn key={h.label} delay={i * 0.08} className="border-t border-paper/15 py-8 pr-6 lg:border-t-0 lg:border-l lg:px-8 lg:first:border-l-0 lg:first:pl-0">
-              <Counter value={h.value} suffix={h.suffix} className="block fs-stat leading-none font-medium tracking-[-0.04em]" />
-              <p className="mt-5 max-w-[16ch] text-sm leading-snug text-paper/60">{h.label}</p>
+              <Counter value={h.value} suffix={h.suffix} decimals={h.decimals} className="block fs-stat leading-none font-medium tracking-[-0.04em]" />
+              <p className="mt-5 max-w-[18ch] text-sm leading-snug text-paper/60">{h.label}</p>
             </FadeIn>
           ))}
         </div>
@@ -305,11 +300,13 @@ export function Process() {
   const { process } = home
   const root = useRef<HTMLElement>(null)
   const track = useRef<HTMLDivElement>(null)
+  const mobileTrack = useRef<HTMLDivElement>(null)
   const bar = useRef<HTMLDivElement>(null)
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
+      // Desktop: heading + 5 cards slide together horizontally
       mm.add("(min-width: 1024px)", () => {
         const distance = () => track.current!.scrollWidth - window.innerWidth
         const tl = gsap.timeline({
@@ -318,14 +315,14 @@ export function Process() {
             start: "top top",
             end: () => `+=${distance()}`,
             pin: true,
-            scrub: 1,
+            scrub: true,
+            anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         })
         tl.to(track.current, { x: () => -distance(), ease: "none" }, 0)
         tl.fromTo(bar.current, { scaleX: 0 }, { scaleX: 1, ease: "none" }, 0)
 
-        // inner image parallax while sliding
         gsap.utils.toArray<HTMLElement>("[data-step-img]").forEach((img) => {
           gsap.fromTo(
             img,
@@ -344,36 +341,79 @@ export function Process() {
           )
         })
       })
+
+      // Mobile / tablet: heading stays pinned above while the 5 cards slide horizontally
+      mm.add("(max-width: 1023px)", () => {
+        const distance = () =>
+          Math.max(0, mobileTrack.current!.scrollWidth - window.innerWidth)
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top top",
+            end: () => `+=${distance()}`,
+            pin: true,
+            scrub: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+        })
+        tl.to(mobileTrack.current, { x: () => -distance(), ease: "none" }, 0)
+        tl.fromTo(bar.current, { scaleX: 0 }, { scaleX: 1, ease: "none" }, 0)
+      })
+
       return () => mm.revert()
     },
     { scope: root }
   )
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-paper lg:h-screen">
-      <div ref={track} className="flex flex-col gap-12 py-28 lg:h-full lg:w-max lg:flex-row lg:items-center lg:gap-8 lg:py-0">
-        <div className="container-x shrink-0 lg:w-[38vw] lg:max-w-none lg:pr-0 lg:pl-12">
+    <section
+      ref={root}
+      className="relative flex h-[100svh] flex-col justify-center overflow-hidden bg-paper lg:block lg:h-screen"
+    >
+      {/* Mobile / tablet fixed heading above sliding cards */}
+      <div className="container-x mb-6 shrink-0 lg:hidden">
+        <h2 className="display text-[1.45rem] leading-[1.08] tracking-[-0.03em] sm:text-3xl">
+          {process.title}
+        </h2>
+        <p className="mt-2.5 text-sm leading-snug text-taupe">
+          Five integrated stages. One accountable partner.
+        </p>
+      </div>
+
+      {/* Horizontal track (desktop includes heading; mobile only cards) */}
+      <div
+        ref={track}
+        className="w-full lg:flex lg:h-full lg:w-max lg:flex-row lg:items-center lg:gap-8"
+      >
+        <div className="container-x hidden shrink-0 lg:block lg:w-[38vw] lg:max-w-none lg:pr-0 lg:pl-12">
           <SectionHeading eyebrow={process.eyebrow} index="04" title={process.title} accent={["destination."]} />
           <p className="mt-8 max-w-sm text-taupe">Five integrated stages. One accountable partner.</p>
         </div>
 
-        {process.steps.map((s) => (
-          <article key={s.no} className="container-x shrink-0 lg:w-[30vw] lg:max-w-none lg:px-0 lg:last:mr-12">
-            <div className="relative aspect-[4/5] overflow-hidden bg-sand lg:aspect-auto lg:h-[56vh]">
-              <div data-step-img className="absolute inset-y-0 -inset-x-[12%]">
-                <Image src={s.image} alt={s.title} fill sizes="(min-width:1024px) 35vw, 100vw" className="object-cover" />
+        <div
+          ref={mobileTrack}
+          className="flex w-max flex-row items-start gap-4 px-5 sm:gap-6 sm:px-8 lg:w-auto lg:gap-8 lg:px-0 lg:pr-12"
+        >
+          {process.steps.map((s) => (
+            <article key={s.no} className="w-[78vw] shrink-0 sm:w-[56vw] lg:w-[30vw] lg:max-w-none">
+              <div className="relative h-[46svh] overflow-hidden rounded-sm bg-sand lg:h-[56vh] lg:rounded-none">
+                <div data-step-img className="absolute inset-y-0 -inset-x-[12%]">
+                  <Image src={s.image} alt={s.title} fill sizes="(min-width:1024px) 35vw, 80vw" className="object-cover" />
+                </div>
+                <span className="absolute top-4 left-4 fs-num leading-none font-medium tracking-tighter text-paper mix-blend-difference lg:top-5 lg:left-5">
+                  {s.no}
+                </span>
               </div>
-              <span className="absolute top-5 left-5 fs-num leading-none font-medium tracking-tighter text-paper mix-blend-difference">
-                {s.no}
-              </span>
-            </div>
-            <h3 className="mt-6 text-2xl font-semibold tracking-tight">{s.title}</h3>
-            <p className="mt-2 max-w-sm text-sm leading-relaxed text-taupe">{s.body}</p>
-          </article>
-        ))}
+              <h3 className="mt-4 text-xl font-semibold tracking-tight lg:mt-6 lg:text-2xl">{s.title}</h3>
+              <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-taupe sm:text-sm lg:mt-2">{s.body}</p>
+            </article>
+          ))}
+        </div>
       </div>
 
-      <div className="absolute inset-x-12 bottom-10 hidden h-px bg-ink/10 lg:block">
+      {/* Scroll progress bar (now visible on both mobile and desktop) */}
+      <div className="absolute inset-x-5 bottom-6 h-px bg-ink/10 sm:inset-x-8 lg:inset-x-12 lg:bottom-10">
         <div ref={bar} className="h-full origin-left bg-brand" />
       </div>
     </section>
@@ -385,10 +425,45 @@ export function Process() {
 /* ------------------------------------------------------------------ */
 
 export function Models() {
+  const root = useRef<HTMLElement>(null)
+  const leftCard = useRef<HTMLDivElement>(null)
+  const rightCard = useRef<HTMLDivElement>(null)
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+      mm.add("(min-width: 768px)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top 75%",
+            end: "center 45%",
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        })
+        tl.fromTo(
+          leftCard.current,
+          { xPercent: -4, yPercent: 10 },
+          { xPercent: 0, yPercent: 0, ease: "power2.out" },
+          0
+        )
+        tl.fromTo(
+          rightCard.current,
+          { xPercent: 4, yPercent: -10 },
+          { xPercent: 0, yPercent: 0, ease: "power2.out" },
+          0
+        )
+      })
+      return () => mm.revert()
+    },
+    { scope: root }
+  )
+
   return (
-    <section className="bg-ink py-28 text-paper lg:py-40">
+    <section ref={root} className="overflow-hidden bg-ink py-20 text-paper sm:py-28 lg:py-40">
       <div className="container-x">
-        <div className="mb-16 grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="mb-10 grid gap-6 sm:mb-14 lg:mb-16 lg:grid-cols-12 lg:items-end lg:gap-8">
           <SectionHeading
             tone="light"
             index="05"
@@ -397,25 +472,51 @@ export function Models() {
             accent={["city."]}
             className="lg:col-span-8"
           />
-          <p className="max-w-sm text-paper/60 lg:col-span-4 lg:justify-self-end">
+          <p className="max-w-sm text-sm text-paper/60 sm:text-base lg:col-span-4 lg:justify-self-end">
             Two development models, one standard of infrastructure — wherever our partners need to be.
           </p>
         </div>
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-8 md:grid-cols-2 md:gap-1 lg:gap-1.5">
           {home.models.map((m, i) => (
-            <FadeIn key={m.key} delay={i * 0.12}>
-              <TransitionLink href="/network" className="group relative block">
-                <ParallaxImage src={m.image} alt={m.title} className="aspect-[4/5] w-full lg:aspect-[5/6]" sizes="(min-width:768px) 50vw, 100vw" imgClassName="transition-transform duration-[1.6s] ease-[var(--ease-out-expo)] group-hover:scale-105" />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-7 lg:p-10">
-                  <p className="eyebrow mb-4 text-paper/60">{m.eyebrow}</p>
-                  <h3 className="display fs-d3">{m.title}</h3>
-                  <p className="mt-4 max-w-md text-paper/75 transition-all duration-700 lg:max-h-0 lg:translate-y-4 lg:overflow-hidden lg:opacity-0 lg:group-hover:max-h-40 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+            <div
+              key={m.key}
+              ref={i === 0 ? leftCard : rightCard}
+              className="will-change-transform"
+            >
+              <TransitionLink href="/network" className="group block">
+                <div className="relative overflow-hidden rounded-sm lg:rounded-none">
+                  <ParallaxImage
+                    src={m.image}
+                    alt={m.title}
+                    className="aspect-[16/10] w-full sm:aspect-[4/3] lg:aspect-[5/6]"
+                    sizes="(min-width:768px) 50vw, 100vw"
+                    imgClassName="transition-transform duration-[1.6s] ease-[var(--ease-out-expo)] group-hover:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-t from-ink/85 via-ink/15 to-transparent lg:block" />
+                  <div className="absolute inset-x-0 bottom-0 hidden p-10 lg:block">
+                    <div className="mb-4 flex flex-wrap items-center gap-3">
+                      <span className="rounded-full border border-paper/25 bg-ink/50 px-3 py-1 text-[11px] font-medium tracking-wide text-paper/90 backdrop-blur-sm">
+                        {m.spec}
+                      </span>
+                    </div>
+                    <h3 className="display fs-d3">{m.title}</h3>
+                    <p className="mt-4 max-w-md text-paper/75 transition-all duration-700 lg:max-h-0 lg:translate-y-4 lg:overflow-hidden lg:opacity-0 lg:group-hover:max-h-40 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+                      {m.body}
+                    </p>
+                  </div>
+                </div>
+                {/* Mobile / tablet content cleanly below the unobstructed photo */}
+                <div className="mt-4 lg:hidden">
+                  <span className="inline-block rounded-full border border-paper/20 bg-paper/5 px-2.5 py-0.5 text-[10px] font-medium tracking-wide text-paper/80">
+                    {m.spec}
+                  </span>
+                  <h3 className="display mt-2.5 fs-d3">{m.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-paper/70">
                     {m.body}
                   </p>
                 </div>
               </TransitionLink>
-            </FadeIn>
+            </div>
           ))}
         </div>
       </div>
@@ -431,24 +532,76 @@ export function FeaturedNetwork() {
   const featured = projects.filter((p) => p.status === "Operational").slice(0, 3)
   const upcoming = projects.filter((p) => p.status === "Upcoming").slice(0, 1)
   const list = [...featured, ...upcoming]
+  const sectionRef = useRef<HTMLElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const barRef = useRef<HTMLDivElement>(null)
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+      mm.add("(max-width: 639px)", () => {
+        const distance = () =>
+          Math.max(0, trackRef.current!.scrollWidth - window.innerWidth)
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: () => `+=${distance()}`,
+            pin: true,
+            scrub: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+        })
+        tl.to(trackRef.current, { x: () => -distance(), ease: "none" }, 0)
+        tl.fromTo(barRef.current, { scaleX: 0 }, { scaleX: 1, ease: "none" }, 0)
+      })
+      return () => mm.revert()
+    },
+    { scope: sectionRef }
+  )
+
   return (
-    <section className="py-28 lg:py-40">
+    <section
+      ref={sectionRef}
+      className="flex min-h-[100svh] flex-col justify-center overflow-hidden py-16 sm:block sm:min-h-0 sm:py-28 lg:py-40"
+    >
       <div className="container-x">
-        <div className="mb-16 flex flex-col justify-between gap-10 md:flex-row md:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-4 sm:mb-14 sm:gap-6 md:flex-row md:items-end lg:mb-16 lg:gap-10">
           <SectionHeading index="06" eyebrow="Our Network" title="Destinations, operational and upcoming." accent={["upcoming."]} />
           <FadeIn>
             <ArrowLink href="/network" variant="outline-dark">View all locations</ArrowLink>
           </FadeIn>
         </div>
-        <div className="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+      </div>
+
+      {/* Mobile: pinned horizontal scroll track with clean 20px left/right padding; Desktop: staggered grid inside container-x */}
+      <div className="relative overflow-hidden sm:mx-auto sm:w-full sm:max-w-[1600px] sm:overflow-visible sm:px-8 lg:px-12">
+        <div
+          ref={trackRef}
+          className="flex w-max gap-4 px-5 pb-2 sm:grid sm:w-auto sm:grid-cols-2 sm:gap-x-6 sm:gap-y-14 sm:px-0 sm:pb-0 lg:grid-cols-4"
+        >
           {list.map((p, i) => (
-            <FadeIn key={p.slug} delay={i * 0.08} className={i % 2 === 1 ? "lg:mt-24" : ""}>
+            <FadeIn
+              key={p.slug}
+              delay={i * 0.08}
+              className={cn(
+                "w-[74vw] shrink-0 sm:w-auto",
+                i % 2 === 1 && "mt-8 sm:mt-0 lg:mt-24"
+              )}
+            >
               <ProjectCard project={p} tall />
             </FadeIn>
           ))}
         </div>
+
+        {/* Mobile scroll progress bar */}
+        <div className="mx-5 mt-6 h-px bg-ink/10 sm:hidden">
+          <div ref={barRef} className="h-full origin-left bg-brand" />
+        </div>
       </div>
-      <div className="mt-28 border-y border-ink/10">
+
+      <div className="mt-10 border-y border-ink/10 sm:mt-24 lg:mt-28">
         <FormatsMarquee />
       </div>
     </section>

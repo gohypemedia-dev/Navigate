@@ -45,12 +45,60 @@ export default function PartnerPage() {
         </Stagger>
       </section>
 
+      {/* For Property Owners — benefits & criteria */}
+      <section className="border-t border-ink/10 bg-paper py-28 lg:py-36">
+        <div className="container-x">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <Eyebrow index="02" className="mb-8 text-taupe">{partner.propertyOwners.eyebrow}</Eyebrow>
+              <RevealText
+                text={partner.propertyOwners.title}
+                accent={["property."]}
+                className="display max-w-[16ch] fs-d2"
+              />
+            </div>
+            <FadeIn delay={0.08} className="lg:col-span-5 lg:justify-self-end">
+              <p className="max-w-md text-lg leading-relaxed text-ink/75">{partner.propertyOwners.intro}</p>
+            </FadeIn>
+          </div>
+
+          <Stagger className="mt-16 grid gap-px overflow-hidden border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-5">
+            {partner.propertyOwners.benefits.map((b, i) => (
+              <StaggerItem key={b.title} className="flex flex-col justify-between bg-paper p-7 lg:min-h-[240px]">
+                <span className="text-sm font-semibold text-brand">0{i + 1}</span>
+                <div className="mt-8">
+                  <h3 className="text-lg font-semibold leading-snug tracking-tight">{b.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-taupe">{b.body}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
+
+          <div className="mt-16 grid gap-6 md:grid-cols-2">
+            {partner.propertyOwners.criteria.map((c) => (
+              <FadeIn key={c.title} className="border border-ink/10 bg-sand/40 p-8 lg:p-10">
+                <p className="eyebrow text-brand">{c.subtitle}</p>
+                <h3 className="mt-3 fs-h3 font-medium tracking-tight">{c.title}</h3>
+                <ul className="mt-6 space-y-3 border-t border-ink/10 pt-6 text-sm font-medium text-ink/85">
+                  {c.points.map((pt) => (
+                    <li key={pt} className="flex items-start gap-3">
+                      <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Enquiry */}
       <section id="enquire" className="scroll-mt-24 bg-sand/60 py-28 lg:py-40">
         <div className="container-x grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">
-              <Eyebrow index="02" className="mb-8 text-taupe">Enquire</Eyebrow>
+              <Eyebrow index="03" className="mb-8 text-taupe">Enquire</Eyebrow>
               <RevealText text="Start the conversation." accent={["conversation."]} className="display fs-d2" />
               <FadeIn delay={0.1}>
                 <div className="mt-12 space-y-6 text-sm">

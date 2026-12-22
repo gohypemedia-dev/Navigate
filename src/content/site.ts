@@ -15,16 +15,16 @@
 export const site = {
   name: "Navigate Food Malls",
   shortName: "Navigate",
-  tagline: "Reimagining the Future of Restaurant Infrastructure.",
+  tagline: "We Build the Infrastructure. You Build the Brand.",
   copyrightYear: 2026,
   description:
-    "Navigate Food Malls is a Restaurant-as-a-Service platform. We identify prime locations, invest in and develop fully equipped restaurant infrastructure, and partner with established brands to operate them.",
+    "Navigate Food Malls is a Restaurant-as-a-Service platform developing fully equipped, plug-and-play restaurant infrastructure for established restaurant brands.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.navigatefoodmalls.com", // TODO(client): confirm domain
   contact: {
-    email: "partners@navigatefoodmalls.com", // TODO(client)
-    phone: "+91 00000 00000", // TODO(client)
+    email: "partners@navigatefoodmalls.com", // TODO(client): confirm email ID
+    phone: "+91 00000 00000", // TODO(client): confirm public business phone number
     whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "910000000000", // TODO(client): digits only, with country code
-    address: "Corporate Office, India", // TODO(client)
+    address: "Bengaluru, India", // TODO(client): confirm full corporate office address
   },
   social: [
     { label: "LinkedIn", href: "#" }, // TODO(client)
@@ -33,6 +33,7 @@ export const site = {
 }
 
 export const navigation = [
+  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Solutions", href: "/solutions" },
   { label: "Network", href: "/network" },
@@ -46,40 +47,39 @@ export const navigation = [
 
 export const home = {
   hero: {
-    eyebrow: "Restaurant-as-a-Service · India",
-    title: ["Reimagining", "Restaurant", "Infrastructure."],
-    accentWord: "Restaurant",
-    lead: "Prime highway and city locations across India. Fully equipped, world-class restaurant spaces — ready for the brands that lead.",
+    eyebrow: "Restaurant-as-a-Service · Est. 2017 · Bengaluru",
+    title: ["We Build the", "Infrastructure.", "You Build the Brand."],
+    accentWord: "Infrastructure.",
+    lead: "A Restaurant-as-a-Service platform developing fully equipped, plug-and-play restaurant infrastructure for established restaurant brands across India.",
     /** Rotating banner — each slide wipes in with a slow zoom. */
     slides: [
-      { image: "/images/highway-mumbai.jpg", alt: "Mumbai's coastal expressway and skyline at sunrise", label: "Highway destinations" },
-      { image: "/images/busy-hall.jpg", alt: "A busy, fully equipped food hall", label: "Fully equipped food courts" },
-      { image: "/images/sea-link.jpg", alt: "The Bandra–Worli Sea Link in Mumbai", label: "City projects across India" },
-      { image: "/images/thali-dark.jpg", alt: "An Indian thali served from above", label: "Leading restaurant brands" },
+      { image: "/images/landmark-night-aerial.jpg", alt: "Aerial night view of an operational Navigate Food Malls highway destination", label: "Landmark highway destinations" },
+      { image: "/images/empire-highway-render.jpg", alt: "Architectural view of a flagship highway restaurant destination at dusk", label: "Plug-and-play restaurant spaces" },
+      { image: "/images/landmark-render-dusk.jpg", alt: "Architectural render of a sculptural Navigate Food Malls destination", label: "Built for leading brands" },
+      { image: "/images/channapatna-complex.jpg", alt: "Multi-brand commercial food complex architectural concept", label: "Channapatna & city developments" },
     ],
     slideDuration: 6, // seconds per slide
   },
   statement:
-    "Across India's highways and cities, we identify prime locations, invest in and develop fully equipped restaurant infrastructure — and partner with established brands to operate them. Restaurant expansion, made simpler, faster and capital-efficient.",
+    "Founded in Bengaluru in 2017, Navigate Food Malls bridges real estate, infrastructure development and restaurant operations. We identify prime locations, invest in world-class spaces and manage the asset — so established brands can focus solely on great food and hospitality.",
   concept: {
     eyebrow: "The Concept",
     title: "Fully loaded.",
     titleAccent: "Plug-and-play.",
-    body: "What flexible workspaces did for offices, Navigate does for restaurants. Brands step into ready-to-operate spaces — designed, built, equipped and maintained by us — and focus entirely on what they do best: great food and great service.",
+    body: "What flexible workspaces did for offices, Navigate does for restaurants. We build and maintain the infrastructure; partner brands step in and operate day-to-day — focusing entirely on delivering exceptional food and guest experiences.",
     points: [
-      { title: "Prime locations", body: "Highway and city sites selected for footfall, visibility and long-term value." },
-      { title: "Turnkey infrastructure", body: "Kitchens, interiors and equipment delivered to international standards." },
-      { title: "Ready to operate", body: "Move in, switch on, serve. Maintenance handled end to end." },
+      { title: "Prime locations", body: "Strategic highway and urban sites chosen using location and data intelligence for visibility and footfall." },
+      { title: "Turnkey infrastructure", body: "Fully equipped, premium kitchens, interiors and facilities tailored to leading brands." },
+      { title: "Ready to operate", body: "Plug-and-play expansion that cuts complexity, time and capital. We maintain the asset end to end." },
     ],
-    image: "/images/kebab-grill.jpg",
-    imageSecondary: "/images/thali-dark.jpg",
+    image: "/images/empire-highway-render.jpg",
+    imageSecondary: "/images/landmark-night-aerial.jpg",
   },
-  // TODO(client): confirm these figures before launch
   highlights: [
-    { value: 11, suffix: "", label: "Operational destinations" },
-    { value: 5, suffix: "", label: "Upcoming developments" },
-    { value: 2, suffix: "", label: "Development models — Highway & City" },
-    { value: 360, suffix: "°", label: "End-to-end infrastructure partnership" },
+    { value: 10, suffix: "", decimals: 0, label: "Operational locations" },
+    { value: 16, suffix: "", decimals: 0, label: "Restaurant branches across our network" },
+    { value: 5, suffix: "", decimals: 0, label: "Locations under development" },
+    { value: 3.5, suffix: "L", decimals: 1, label: "Sq. ft. developed & managed" },
   ],
   process: {
     eyebrow: "How it works",
@@ -88,31 +88,31 @@ export const home = {
       {
         no: "01",
         title: "Identify",
-        body: "We source and evaluate prime highway and city properties with the right access, visibility and catchment.",
+        body: "We source and evaluate strategic highway and city sites with high visibility, access and catchment potential.",
         image: "/images/city-flyover.jpg",
       },
       {
         no: "02",
         title: "Invest",
-        body: "Navigate commits the capital for development — so brands expand without heavy upfront investment.",
+        body: "Navigate invests in the property and infrastructure — removing heavy upfront capital burdens for restaurant brands.",
         image: "/images/blueprint.jpg",
       },
       {
         no: "03",
         title: "Develop",
-        body: "Design, construction and project execution managed by one team, on time and to specification.",
+        body: "Architecture, construction and project execution managed end to end by one accountable team.",
         image: "/images/site-workers.jpg",
       },
       {
         no: "04",
         title: "Equip",
-        body: "Commercial kitchens, interiors and equipment installed — fully loaded and ready to operate.",
+        body: "Commercial kitchens, interiors, utilities and facilities delivered fully loaded and ready to launch.",
         image: "/images/kitchen.jpg",
       },
       {
         no: "05",
-        title: "Operate & Maintain",
-        body: "Partner brands run their restaurants while we manage and maintain the infrastructure behind them.",
+        title: "Brand Operates, We Maintain",
+        body: "Partner brands run day-to-day restaurant operations from the premises while Navigate maintains the property and infrastructure.",
         image: "/images/restaurant-above.jpg",
       },
     ],
@@ -122,15 +122,17 @@ export const home = {
       key: "highway",
       eyebrow: "Model 01",
       title: "Highway Projects",
-      body: "Large-scale food destinations developed on long-term leased land along India's busiest national highways and expressways.",
-      image: "/images/highway-ghats-road.jpg",
+      spec: "Typical plot: ~1 acre (44,000 sq. ft.)",
+      body: "Large-scale food destinations developed on long-term leased land along India's busiest national highways and expressways — minimum 200 ft frontage for maximum visibility and access.",
+      image: "/images/landmark-night-aerial.jpg",
     },
     {
       key: "city",
       eyebrow: "Model 02",
       title: "City Projects",
-      body: "Restaurant infrastructure developed within high-potential commercial properties in India's metro and fast-growing cities.",
-      image: "/images/sea-link.jpg",
+      spec: "Typical plot: 6,000 – 10,000 sq. ft.",
+      body: "Prime commercial buildings, plots and developments in Bengaluru and India's fast-growing urban markets, engineered to accommodate leading food brands.",
+      image: "/images/channapatna-complex.jpg",
     },
   ],
   audiences: [
@@ -165,42 +167,42 @@ export const home = {
 export const modelFlow = {
   eyebrow: "How the model works",
   title: "One platform. Every partner wins.",
-  intro: "Four partners, one simple chain: the land comes from owners, Navigate builds and equips it, brands run the restaurants, and travellers enjoy them.",
+  intro: "We build & maintain the premises. The restaurant brand runs day-to-day operations. Four stakeholders, one aligned chain.",
   nodes: [
     {
       key: "owner",
       role: "The landowner",
       title: "Property Owners",
       image: "/images/highway-aerial.jpg",
-      gives: "Prime highway or city land",
-      gets: "Long-term lease income and a professionally managed asset",
+      gives: "Prime highway (~1 acre) or city (6k–10k sq. ft.) property",
+      gets: "Rental or revenue-share income and a professionally managed landmark",
     },
     {
       key: "navigate",
       role: "The platform",
       title: "Navigate",
-      image: "/images/site-workers.jpg",
-      gives: "Investment, construction, equipment & maintenance",
-      gets: "A growing network of food destinations",
+      image: "/images/landmark-render-dusk.jpg",
+      gives: "Location identification, investment, development & maintenance",
+      gets: "A profitable, asset-backed network of food destinations",
     },
     {
       key: "brand",
       role: "The operator",
       title: "Restaurant Brands",
       image: "/images/kitchen.jpg",
-      gives: "Menu, team & the guest experience",
-      gets: "A ready-to-operate restaurant without the heavy upfront cost",
+      gives: "Day-to-day operations, menu, team & guest hospitality",
+      gets: "Plug-and-play premises without heavy infrastructure capex",
     },
     {
       key: "guest",
       role: "The guest",
       title: "Travellers & Diners",
       image: "/images/restaurant-above.jpg",
-      gives: "Footfall and loyalty",
-      gets: "Trusted brands and great food on every journey",
+      gives: "Footfall and repeat loyalty",
+      gets: "Trusted brands, hygiene and great food on every journey",
     },
   ],
-  services: ["Location", "Investment", "Construction", "Equipment", "Maintenance"],
+  services: ["Identify", "Invest", "Develop", "Equip", "Maintain"],
 }
 
 /* ------------------------------------------------------------------ */
@@ -209,39 +211,71 @@ export const modelFlow = {
 
 export const about = {
   hero: {
-    eyebrow: "About Navigate",
-    title: "Building the platform",
-    titleAccent: "restaurants grow on.",
-    image: "/images/city-night.jpg",
+    eyebrow: "About Navigate · Founded 2017 · Bengaluru",
+    title: "Reimagining the future of",
+    titleAccent: "restaurant infrastructure.",
+    image: "/images/landmark-night-aerial.jpg",
   },
   story: {
     eyebrow: "Our Story",
+    meta: "Founded in 2017 · Bengaluru, India · Founders: Firdos Khan R & Naveed Khan",
     title: "Great brands shouldn't be held back by real estate.",
     paragraphs: [
-      "Opening a new restaurant has always meant months of searching for the right site, negotiating leases, managing construction and sinking capital into kitchens and fit-outs — before a single meal is served.",
-      "Navigate Food Malls was created to change that. We bring together property identification, investment, project execution, equipment and maintenance under one roof, and offer it to leading food brands as a service.",
-      "The result is India's next-generation restaurant infrastructure platform — one that lets brands grow into new markets with speed and confidence, and lets property owners unlock the full value of their land.",
+      "Founded in 2017 in Bengaluru, India by Firdos Khan R and Naveed Khan, Navigate Food Malls is a pioneering restaurant infrastructure and development platform driven by a vision to transform how restaurant businesses expand, operate and scale.",
+      "Over the years, Navigate has evolved into an integrated platform that identifies prime locations, develops world-class restaurant infrastructure and creates fully equipped, ready-to-operate spaces for established restaurant brands.",
+      "Our Restaurant-as-a-Service model bridges the gap between real estate, infrastructure development and restaurant operations. We take responsibility for the infrastructure, investment, development and facility management — enabling brands to focus on their core strength: delivering exceptional food and hospitality experiences.",
     ],
-    image: "/images/busy-hall.jpg",
+    image: "/images/empire-highway-render.jpg",
   },
   vision: {
     title: "Vision",
-    body: "To make restaurant expansion simpler, faster and capital-efficient for leading food brands.",
+    body: "To become India's most trusted and scalable restaurant infrastructure platform, creating landmark destinations and enabling restaurant brands to expand with greater speed, efficiency and confidence.",
   },
   mission: {
     title: "Mission",
-    body: "To develop world-class, fully equipped restaurant destinations in prime highway and city locations — and partner with the brands that bring them to life.",
+    body: "To build an operating-led, asset-backed and commercially sustainable ecosystem of highway and city food destinations — where we build and maintain the premises, and leading brands thrive.",
+  },
+  differentiators: {
+    eyebrow: "What Makes Navigate Different",
+    title: "At the intersection of technology, infrastructure & hospitality.",
+    items: [
+      {
+        title: "Location & Data Intelligence",
+        body: "Identifying strategic, high-potential locations across highways and urban markets using visibility, access and catchment insights.",
+      },
+      {
+        title: "Infrastructure Development",
+        body: "Investing in and developing fully equipped, premium restaurant spaces tailored to the requirements of leading brands.",
+      },
+      {
+        title: "Plug-and-Play Expansion",
+        body: "Providing restaurant operators with ready-to-operate infrastructure, reducing the complexity, time and capital required for expansion.",
+      },
+      {
+        title: "End-to-End Asset Management",
+        body: "Managing the underlying infrastructure, facilities and property ecosystem to ensure long-term operational efficiency.",
+      },
+    ],
+  },
+  advantage: {
+    eyebrow: "Our Competitive Advantage",
+    title: "Profitability-led by design.",
+    paragraphs: [
+      "Navigate is uniquely positioned in the restaurant infrastructure ecosystem through an operating-led, asset-backed and commercially sustainable business model.",
+      "While much of the industry focuses on expansion through capital deployment and scale, Navigate has built its platform around operating efficiency, disciplined investments and profitability.",
+      "We take pride in being a profitability-led business in an emerging infrastructure category — demonstrating that restaurant infrastructure can be developed and scaled sustainably rather than relying solely on aggressive expansion or external funding.",
+    ],
   },
   model: {
     eyebrow: "Our Business Model",
     title: "Restaurant-as-a-Service",
-    body: "We own the complexity of infrastructure so our partners can own the experience.",
+    body: "We own the complexity of infrastructure so our partners can own the guest experience.",
     pillars: [
-      { title: "Property", body: "Identification and long-term leasing of prime highway and city sites." },
-      { title: "Investment", body: "Capital deployed by Navigate to develop each location." },
-      { title: "Execution", body: "Design, construction and project management delivered end to end." },
-      { title: "Equipment", body: "Commercial kitchens and interiors, fully loaded on day one." },
-      { title: "Maintenance", body: "Ongoing infrastructure management, so brands can focus on guests." },
+      { title: "Identify", body: "Strategic sourcing of prime highway (~1 acre) and city (6k–10k sq. ft.) sites." },
+      { title: "Invest", body: "Disciplined capital deployed by Navigate to develop each landmark." },
+      { title: "Develop", body: "Design, construction and project execution delivered end to end." },
+      { title: "Equip", body: "Commercial kitchens, interiors and facilities, ready on day one." },
+      { title: "Maintain", body: "Ongoing property & facility management while brands run operations." },
     ],
   },
   why: {
@@ -249,11 +283,11 @@ export const about = {
     title: "One partner. Every layer of infrastructure.",
     reasons: [
       { title: "Capital efficiency", body: "Brands expand without the heavy upfront cost of building and equipping new sites." },
-      { title: "Speed to market", body: "Ready-to-operate spaces cut months from the typical opening timeline." },
-      { title: "Prime locations", body: "Carefully selected highway and city sites with proven footfall potential." },
-      { title: "World-class standards", body: "Infrastructure designed and equipped to international benchmarks." },
-      { title: "Hassle-free operations", body: "Infrastructure management and maintenance handled by our team." },
-      { title: "Long-term partnership", body: "Aligned, enduring relationships with brands and property owners alike." },
+      { title: "Speed to market", body: "Plug-and-play spaces cut months from the typical opening timeline." },
+      { title: "Prime locations", body: "Data-backed highway and city sites with proven visibility and footfall potential." },
+      { title: "World-class standards", body: "Infrastructure designed and equipped to premium hospitality benchmarks." },
+      { title: "Hassle-free operations", body: "Facility management and maintenance handled end to end by our team." },
+      { title: "Sustainable & profitable", body: "An operating-led, asset-backed partner built for long-term stability." },
     ],
   },
 }
@@ -319,22 +353,21 @@ export type Project = {
 }
 
 export const projects: Project[] = [
-  { slug: "p01", name: "Navigate Food Mall 01", location: "Highway Corridor · North India", model: "Highway", status: "Operational", image: "/images/food-hall.jpg" },
-  { slug: "p02", name: "Navigate Food Mall 02", location: "City Centre · North India", model: "City", status: "Operational", image: "/images/thali-banana-leaf.jpg" },
-  { slug: "p03", name: "Navigate Food Mall 03", location: "Highway Corridor · West India", model: "Highway", status: "Operational", image: "/images/dhaba-thali.jpg" },
-  { slug: "p04", name: "Navigate Food Mall 04", location: "Highway Corridor · North India", model: "Highway", status: "Operational", image: "/images/restaurant-above.jpg" },
-  { slug: "p05", name: "Navigate Food Mall 05", location: "Commercial District · West India", model: "City", status: "Operational", image: "/images/masala-dosa.jpg" },
-  { slug: "p06", name: "Navigate Food Mall 06", location: "Highway Corridor · Central India", model: "Highway", status: "Operational", image: "/images/biryani.jpg" },
-  { slug: "p07", name: "Navigate Food Mall 07", location: "City Centre · South India", model: "City", status: "Operational", image: "/images/cafe-plants.jpg" },
-  { slug: "p08", name: "Navigate Food Mall 08", location: "Highway Corridor · North India", model: "Highway", status: "Operational", image: "/images/paneer-tikka.jpg" },
-  { slug: "p09", name: "Navigate Food Mall 09", location: "Highway Corridor · West India", model: "Highway", status: "Operational", image: "/images/butter-chicken.jpg" },
-  { slug: "p10", name: "Navigate Food Mall 10", location: "Commercial District · North India", model: "City", status: "Operational", image: "/images/dark-interior.jpg" },
-  { slug: "p11", name: "Navigate Food Mall 11", location: "Highway Corridor · East India", model: "Highway", status: "Operational", image: "/images/pav-bhaji.jpg" },
-  { slug: "u01", name: "Upcoming Development 01", location: "Highway Corridor · North India", model: "Highway", status: "Upcoming", image: "/images/site-workers.jpg" },
-  { slug: "u02", name: "Upcoming Development 02", location: "City Centre · West India", model: "City", status: "Upcoming", image: "/images/city-night.jpg" },
-  { slug: "u03", name: "Upcoming Development 03", location: "Highway Corridor · South India", model: "Highway", status: "Upcoming", image: "/images/highway-ghats-road.jpg" },
-  { slug: "u04", name: "Upcoming Development 04", location: "Commercial District · North India", model: "City", status: "Upcoming", image: "/images/city-flyover.jpg" },
-  { slug: "u05", name: "Upcoming Development 05", location: "Highway Corridor · Central India", model: "Highway", status: "Upcoming", image: "/images/blueprint.jpg" },
+  { slug: "p01", name: "Navigate Food Mall 01", location: "Highway Corridor · Karnataka", model: "Highway", status: "Operational", image: "/images/landmark-night-aerial.jpg" },
+  { slug: "p02", name: "Navigate Food Mall 02", location: "Highway Corridor · South India", model: "Highway", status: "Operational", image: "/images/empire-highway-render.jpg" },
+  { slug: "p03", name: "Navigate Food Mall 03", location: "City Centre · Bengaluru", model: "City", status: "Operational", image: "/images/thali-banana-leaf.jpg" },
+  { slug: "p04", name: "Navigate Food Mall 04", location: "Highway Corridor · South India", model: "Highway", status: "Operational", image: "/images/restaurant-above.jpg" },
+  { slug: "p05", name: "Navigate Food Mall 05", location: "Commercial District · Karnataka", model: "City", status: "Operational", image: "/images/masala-dosa.jpg" },
+  { slug: "p06", name: "Navigate Food Mall 06", location: "Highway Corridor · South India", model: "Highway", status: "Operational", image: "/images/biryani.jpg" },
+  { slug: "p07", name: "Navigate Food Mall 07", location: "City Centre · Bengaluru", model: "City", status: "Operational", image: "/images/cafe-plants.jpg" },
+  { slug: "p08", name: "Navigate Food Mall 08", location: "Highway Corridor · Karnataka", model: "Highway", status: "Operational", image: "/images/paneer-tikka.jpg" },
+  { slug: "p09", name: "Navigate Food Mall 09", location: "Highway Corridor · South India", model: "Highway", status: "Operational", image: "/images/butter-chicken.jpg" },
+  { slug: "p10", name: "Navigate Food Mall 10", location: "Commercial District · Bengaluru", model: "City", status: "Operational", image: "/images/dark-interior.jpg" },
+  { slug: "u01", name: "Upcoming Development 01", location: "Channapatna · Bengaluru–Mysuru", model: "Highway", status: "Upcoming", image: "/images/channapatna-complex.jpg" },
+  { slug: "u02", name: "Upcoming Development 02", location: "Highway Corridor · Karnataka", model: "Highway", status: "Upcoming", image: "/images/landmark-render-dusk.jpg" },
+  { slug: "u03", name: "Upcoming Development 03", location: "City Centre · South India", model: "City", status: "Upcoming", image: "/images/city-night.jpg" },
+  { slug: "u04", name: "Upcoming Development 04", location: "Highway Corridor · South India", model: "Highway", status: "Upcoming", image: "/images/highway-ghats-road.jpg" },
+  { slug: "u05", name: "Upcoming Development 05", location: "Commercial District · Karnataka", model: "City", status: "Upcoming", image: "/images/city-flyover.jpg" },
 ]
 
 /**
@@ -436,28 +469,78 @@ export const partner = {
     eyebrow: "Partner With Us",
     title: "Let's create",
     titleAccent: "the next destination.",
-    image: "/images/marine-drive.jpg",
+    image: "/images/landmark-render-dusk.jpg",
   },
   audiences: [
     {
       key: "brand",
       title: "Restaurant Brands",
-      body: "Expand into prime highway and city locations with fully equipped, ready-to-operate restaurant spaces — without the heavy upfront investment.",
+      body: "Expand into prime highway and city locations with fully equipped, plug-and-play restaurant spaces — without heavy upfront capital expenditure.",
       points: ["Plug-and-play restaurant spaces", "Prime, high-footfall locations", "Faster, capital-efficient expansion"],
     },
     {
       key: "landlord",
       title: "Property Owners",
-      body: "Partner with Navigate to develop your land or commercial property into a professionally managed food destination with long-term value.",
-      points: ["Long-term lease partnerships", "Development & investment by Navigate", "Professional management"],
+      body: "Transform your land or commercial property into a premium food and hospitality destination with zero infrastructure investment.",
+      points: ["Structured rental or revenue-share", "Zero infrastructure investment", "Complete development & maintenance"],
     },
     {
       key: "investor",
       title: "Investors & Strategic Partners",
-      body: "Join us in building India's next-generation restaurant infrastructure platform through investment and strategic collaboration.",
-      points: ["Scalable infrastructure platform", "Highway & city growth pipeline", "Strategic collaboration"],
+      body: "Collaborate with an operating-led, asset-backed and profitability-focused platform scaling India's restaurant infrastructure.",
+      points: ["Profitability-led business model", "3.5 lakh sq. ft. developed & managed", "10 operational + 5 upcoming sites"],
     },
   ],
+  propertyOwners: {
+    eyebrow: "For Property Owners",
+    title: "Unlock the potential of your property.",
+    intro:
+      "Transform your land or commercial property into a premium food and hospitality destination with Navigate Food Malls.",
+    benefits: [
+      {
+        title: "Zero Infrastructure Investment",
+        body: "Navigate invests in developing world-class restaurant infrastructure, interiors, equipment and facilities.",
+      },
+      {
+        title: "Assured Long-Term Partnership",
+        body: "Convert your property into a professionally developed commercial destination with a structured, long-term association.",
+      },
+      {
+        title: "Attractive Income Potential",
+        body: "Benefit from a commercially structured rental or revenue-sharing arrangement.",
+      },
+      {
+        title: "Landmark Development",
+        body: "Enhance your property's value, visibility and prominence by attracting established restaurant brands.",
+      },
+      {
+        title: "Complete Development & Management",
+        body: "Navigate takes responsibility for infrastructure development, maintenance and facility management, allowing you to focus on your core asset.",
+      },
+    ],
+    criteria: [
+      {
+        title: "Highway Properties",
+        subtitle: "Typical plot: ~1 acre (44,000 sq. ft.)",
+        points: [
+          "Minimum 200 ft highway frontage",
+          "Minimum 40,000 sq. ft. land area",
+          "High visibility and convenient highway access",
+          "Suitable for premium highway food destinations",
+        ],
+      },
+      {
+        title: "City Properties",
+        subtitle: "Typical plot: 6,000 – 10,000 sq. ft.",
+        points: [
+          "Prime commercial locations",
+          "Suitable buildings, plots or commercial developments",
+          "Strong accessibility, visibility and catchment potential",
+          "Properties capable of accommodating leading food brands",
+        ],
+      },
+    ],
+  },
 } as const
 
 export type EnquiryType = (typeof partner.audiences)[number]["key"]

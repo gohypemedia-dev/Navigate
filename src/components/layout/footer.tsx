@@ -42,7 +42,6 @@ export function Footer() {
             <div>
               <p className="eyebrow mb-5 text-paper/40">Explore</p>
               <ul className="space-y-3">
-                <li><TransitionLink href="/" className="link-underline text-paper/80 hover:text-paper">Home</TransitionLink></li>
                 {navigation.map((n) => (
                   <li key={n.href}>
                     <TransitionLink href={n.href} className="link-underline text-paper/80 hover:text-paper">{n.label}</TransitionLink>
@@ -75,11 +74,12 @@ export function Footer() {
           <div className="h-px w-full bg-paper/10" />
           <div className="relative py-10 sm:py-14">
             <Image
-              src="/brand/logo-white.png"
-              alt=""
-              width={523}
-              height={152}
-              className="h-auto w-full opacity-[0.07]"
+              src="/brand/logo-color.png"
+              alt="Navigate Food Malls"
+              width={2092}
+              height={608}
+              unoptimized
+              className="h-auto w-full opacity-95"
             />
           </div>
           <div className="flex flex-col gap-3 pb-10 text-xs text-paper/45 sm:flex-row sm:items-center sm:justify-between">

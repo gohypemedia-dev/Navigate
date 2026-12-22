@@ -11,8 +11,8 @@ export function Logo({ tone = "light", className }: { tone?: "light" | "dark"; c
     <Image
       src="/brand/logo-white.png"
       alt="Navigate Food Malls"
-      width={523}
-      height={152}
+      width={2092}
+      height={608}
       preload
       className={cn(
         "h-auto w-[156px] transition-[filter] duration-500 sm:w-[184px]",
@@ -58,13 +58,7 @@ export function ArrowLink({ href, children, variant = "dark", className }: Arrow
   )
 }
 
-/* Small label with a leading index, used above section titles. */
-export function Eyebrow({ children, className, index }: { children: React.ReactNode; className?: string; index?: string }) {
-  return (
-    <div className={cn("eyebrow flex items-center gap-3", className)}>
-      {index && <span className="opacity-50">{index}</span>}
-      <span className="h-px w-8 bg-current opacity-40" />
-      <span>{children}</span>
-    </div>
-  )
+/* Eyebrow labels intentionally hidden to keep headings clean and minimal. */
+export function Eyebrow(_props: { children: React.ReactNode; className?: string; index?: string }) {
+  return null
 }

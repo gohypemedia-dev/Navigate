@@ -72,7 +72,7 @@ export function EnquiryForm({ initialType = "brand" }: { initialType?: EnquiryTy
   return (
     <div>
       <Tabs value={type} onValueChange={(v) => { setType(v as EnquiryType); setSent(false) }}>
-        <TabsList variant="line" className="mb-12 h-auto w-full flex-wrap justify-start gap-2 bg-transparent p-0">
+        <TabsList variant="line" className="mb-10 flex h-auto! min-h-fit w-full flex-wrap items-center justify-start gap-2.5 bg-transparent p-0 sm:mb-12">
           {partner.audiences.map((a) => (
             <TabsTrigger
               key={a.key}

@@ -2,8 +2,9 @@ import type { Metadata } from "next"
 import { network, projects } from "@/content/site"
 import { CtaBand, FormatsMarquee, PageHero, SectionHeading } from "@/components/sections/shared"
 import { ProjectGrid } from "@/components/sections/project-grid"
+import { SplitMergeImage } from "@/components/sections/split-merge"
 import { FadeIn } from "@/components/motion/reveal"
-import { Counter, ParallaxImage } from "@/components/motion/scroll"
+import { Counter } from "@/components/motion/scroll"
 import { Eyebrow } from "@/components/ui-kit"
 
 export const metadata: Metadata = {
@@ -39,7 +40,7 @@ export default function NetworkPage() {
           </div>
           <div className="grid grid-cols-2 gap-px self-end bg-ink/10 lg:col-span-5 lg:col-start-8">
             {stats.map((s, i) => (
-              <FadeIn key={s.label} delay={i * 0.06} className="bg-paper py-6 pr-6">
+              <FadeIn key={s.label} delay={i * 0.06} className="bg-paper px-6 py-7 sm:px-8 sm:py-8">
                 <Counter value={s.value} className="block fs-stat leading-none font-medium tracking-[-0.04em]" />
                 <p className="mt-3 text-sm text-taupe">{s.label}</p>
               </FadeIn>
@@ -61,9 +62,11 @@ export default function NetworkPage() {
               <p className="mt-8 max-w-md text-lg leading-relaxed text-paper/70">{network.brands.body}</p>
             </FadeIn>
           </div>
-          <div className="grid grid-cols-2 gap-4 lg:col-span-6 lg:col-start-7">
-            <ParallaxImage src="/images/thali-rajasthani.jpg" alt="A Rajasthani thali with rotis" reveal className="aspect-[3/4] w-full" sizes="25vw" />
-            <ParallaxImage src="/images/kadai-curry.jpg" alt="Curry served in a kadai with naan" reveal speed={20} className="mt-20 aspect-[3/4] w-full" sizes="25vw" />
+          <div className="lg:col-span-6 lg:col-start-7">
+            <SplitMergeImage
+              src="/images/landmark-render-dusk.jpg"
+              alt="Navigate Food Malls landmark highway destination merging into one frame"
+            />
           </div>
         </div>
         <div className="mt-24 border-y border-paper/10 text-paper/90">

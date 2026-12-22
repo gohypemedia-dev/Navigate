@@ -71,16 +71,24 @@ export default function InsightsPage() {
       </section>
 
       {/* Market themes */}
-      <section className="bg-ink py-28 text-paper lg:py-40">
+      <section className="bg-ink py-20 text-paper sm:py-28 lg:py-36">
         <div className="container-x">
-          <SectionHeading tone="light" index="02" eyebrow="Market themes" title="What's shaping the industry." accent={["industry."]} className="mb-20" />
-          <Stagger className="grid gap-px bg-paper/10 sm:grid-cols-2 lg:grid-cols-4">
+          <SectionHeading tone="light" index="02" eyebrow="Market themes" title="What's shaping the industry." accent={["industry."]} className="mb-10 sm:mb-14" />
+          <Stagger className="grid gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {insights.themes.map((t, i) => (
-              <StaggerItem key={t.title} className="flex min-h-[300px] flex-col justify-between bg-ink p-8 lg:first:pl-0">
-                <span className="fs-num leading-none font-medium tracking-tighter text-paper/20">0{i + 1}</span>
-                <div>
-                  <h3 className="text-xl font-semibold tracking-tight">{t.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-paper/60">{t.body}</p>
+              <StaggerItem
+                key={t.title}
+                className="group flex flex-col rounded-sm border border-paper/10 border-t-2 border-t-[#a33252] bg-gradient-to-b from-brand/20 via-ink-soft/80 to-ink-soft/60 p-5 transition-colors duration-500 hover:border-paper/20 hover:border-t-[#c94a6c] sm:p-7 lg:p-8"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="fs-num leading-none font-medium tracking-tighter text-[#d96080]">
+                    0{i + 1}
+                  </span>
+                  <span className="h-px w-8 bg-[#c94a6c]/70 transition-all duration-500 group-hover:w-12 group-hover:bg-[#e0b36c]" />
+                </div>
+                <div className="mt-6 border-t border-paper/10 pt-4 sm:mt-10 sm:pt-6">
+                  <h3 className="text-lg font-semibold leading-snug tracking-tight text-paper sm:text-xl">{t.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-paper/70 sm:mt-3">{t.body}</p>
                 </div>
               </StaggerItem>
             ))}

@@ -112,11 +112,23 @@ export function ScrubText({ text, className }: { text: string; className?: strin
 /*  Animated counter                                                   */
 /* ------------------------------------------------------------------ */
 
-export function Counter({ value, suffix = "", className }: { value: number; suffix?: string; className?: string }) {
+export function Counter({
+  value,
+  suffix = "",
+  decimals = 0,
+  className,
+}: {
+  value: number
+  suffix?: string
+  decimals?: number
+  className?: string
+}) {
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" })
   const mv = useMotionValue(0)
-  const rounded = useTransform(mv, (v) => Math.round(v).toString().padStart(2, "0"))
+  const rounded = useTransform(mv, (v) =>
+    decimals > 0 ? v.toFixed(decimals) : Math.round(v).toString().padStart(2, "0")
+  )
 
   useEffect(() => {
     if (!inView) return

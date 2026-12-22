@@ -44,7 +44,7 @@ export function PageHero({
   )
 
   return (
-    <section ref={root} className="relative flex min-h-[max(88svh,560px)] flex-col overflow-hidden bg-ink text-paper">
+    <section ref={root} className="relative flex min-h-[100svh] flex-col overflow-hidden bg-ink text-paper">
       <div ref={media} className="absolute inset-0 will-change-transform">
         <motion.div
           className="absolute inset-0"

@@ -17,7 +17,7 @@ const EASE = [0.16, 1, 0.3, 1] as const
  * Horizontal on desktop, stacked on mobile.
  */
 export function ModelFlow({ showHeading = true }: { showHeading?: boolean }) {
-  const { nodes, services } = modelFlow
+  const { nodes } = modelFlow
 
   return (
     <div>
@@ -101,26 +101,6 @@ export function ModelFlow({ showHeading = true }: { showHeading?: boolean }) {
           )
         })}
       </motion.ol>
-
-      {/* what Navigate takes care of */}
-      <motion.div
-        className="mt-10 flex flex-wrap items-center gap-2"
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-        variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.5 } } }}
-      >
-        <span className="eyebrow mr-3 text-taupe">Navigate handles</span>
-        {services.map((s) => (
-          <motion.span
-            key={s}
-            variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } }}
-            className="rounded-full border border-ink/15 px-4 py-2 text-xs font-semibold tracking-wide text-ink/80"
-          >
-            {s}
-          </motion.span>
-        ))}
-      </motion.div>
     </div>
   )
 }

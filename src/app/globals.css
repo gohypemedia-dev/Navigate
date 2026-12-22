@@ -103,7 +103,7 @@
     @apply font-sans font-medium tracking-[-0.035em] leading-[0.95];
   }
   .serif-accent {
-    @apply font-display font-normal italic tracking-[-0.01em];
+    @apply font-sans font-medium tracking-[-0.035em] not-italic;
   }
   .hairline {
     @apply h-px w-full bg-current opacity-15;
@@ -115,16 +115,16 @@
    Hero sizes also scale with viewport HEIGHT so titles never
    overflow on short laptop screens.
 ------------------------------------------------------------------- */
-@utility fs-hero { font-size: clamp(2.5rem, min(6.6vw, 10vh), 6.5rem); }
-@utility fs-d1 { font-size: clamp(2.125rem, min(5vw, 8vh), 5rem); }
-@utility fs-d2 { font-size: clamp(1.875rem, 3.6vw, 3.5rem); }
-@utility fs-d3 { font-size: clamp(1.5rem, 2.5vw, 2.375rem); }
-@utility fs-lead-xl { font-size: clamp(1.25rem, 2.1vw, 2rem); }
-@utility fs-h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); }
-@utility fs-stat { font-size: clamp(2.5rem, 4.2vw, 4rem); }
-@utility fs-num { font-size: clamp(2.25rem, 4vw, 4rem); }
-@utility fs-menu { font-size: clamp(2rem, 8vw, 3.25rem); }
-@utility fs-marquee { font-size: clamp(1.5rem, 3.2vw, 2.75rem); }
+@utility fs-hero { font-size: clamp(2.1rem, min(6.6vw, 10vh), 6.5rem); }
+@utility fs-d1 { font-size: clamp(1.85rem, min(5vw, 8vh), 5rem); }
+@utility fs-d2 { font-size: clamp(1.5rem, 3.6vw, 3.5rem); }
+@utility fs-d3 { font-size: clamp(1.3rem, 2.5vw, 2.375rem); }
+@utility fs-lead-xl { font-size: clamp(1.1rem, 2.1vw, 2rem); }
+@utility fs-h3 { font-size: clamp(1.125rem, 1.6vw, 1.5rem); }
+@utility fs-stat { font-size: clamp(2rem, 4.2vw, 4rem); }
+@utility fs-num { font-size: clamp(1.85rem, 4vw, 4rem); }
+@utility fs-menu { font-size: clamp(1.75rem, 7.5vw, 3.25rem); }
+@utility fs-marquee { font-size: clamp(1.25rem, 3.2vw, 2.75rem); }
 
 /* Never allow sideways scrolling (clip keeps position: sticky working) */
 html, body {
