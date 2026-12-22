@@ -142,7 +142,7 @@ export const home = {
       body: "Step into fully equipped, ready-to-operate restaurant spaces in prime locations.",
       cta: "Brand enquiries",
       href: "/partner?type=brand",
-      image: "/images/thali-red.jpg",
+      image: "/images/navigate-equip-kitchen.jpg",
     },
     {
       eyebrow: "For property owners",
