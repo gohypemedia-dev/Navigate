@@ -75,28 +75,28 @@ export default function AboutPage() {
 
       {/* Competitive advantage */}
       <section className="container-x py-20 lg:py-28">
-        <div className="grid gap-12 border-t border-ink/15 pt-16 lg:grid-cols-12 lg:pt-20">
-          <div className="lg:col-span-5">
-            <Eyebrow index="05" className="mb-6 text-taupe">{about.advantage.eyebrow}</Eyebrow>
-            <RevealText text={about.advantage.title} accent={["design."]} className="display fs-d3" />
-            <FadeIn delay={0.12} className="mt-8">
+        <div className="border-t border-ink/15 pt-16 lg:pt-20">
+          <Eyebrow index="05" className="mb-6 text-taupe">{about.advantage.eyebrow}</Eyebrow>
+          <RevealText text={about.advantage.title} accent={["design."]} className="display mb-10 fs-d3 lg:mb-12" />
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+            <FadeIn delay={0.08} className="lg:col-span-6">
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-sand">
                 <Image
                   src="/images/navigate-sustainable-asset.jpg"
                   alt="Sustainable solar-equipped highway food mall destination at golden hour"
                   fill
-                  sizes="(min-width:1024px) 40vw, 100vw"
+                  sizes="(min-width:1024px) 50vw, 100vw"
                   className="object-cover"
                 />
               </div>
             </FadeIn>
-          </div>
-          <div className="space-y-5 text-lg leading-relaxed text-ink/75 lg:col-span-6 lg:col-start-7">
-            {about.advantage.paragraphs.map((p, i) => (
-              <FadeIn key={i} delay={i * 0.08}>
-                <p>{p}</p>
-              </FadeIn>
-            ))}
+            <div className="space-y-5 text-base leading-relaxed text-ink/75 sm:text-lg lg:col-span-6 lg:pl-4">
+              {about.advantage.paragraphs.map((p, i) => (
+                <FadeIn key={i} delay={i * 0.08}>
+                  <p>{p}</p>
+                </FadeIn>
+              ))}
+            </div>
           </div>
         </div>
       </section>
