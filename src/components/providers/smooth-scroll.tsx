@@ -20,7 +20,8 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const update = (time: number) => lenisRef.current?.lenis?.raf(time * 1000)
     gsap.ticker.add(update)
-    gsap.ticker.lagSmoothing(0)
+    // Gentle lag smoothing avoids violent scroll jumps after brief mobile frame pauses
+    gsap.ticker.lagSmoothing(500, 33)
     return () => gsap.ticker.remove(update)
   }, [])
 
@@ -28,7 +29,13 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     <ReactLenis
       root
       ref={lenisRef}
-      options={{ autoRaf: false, lerp: 0.085, smoothWheel: true, anchors: { offset: -80 } }}
+      options={{
+        autoRaf: false,
+        lerp: 0.1,
+        smoothWheel: true,
+        syncTouch: false,
+        anchors: { offset: -80 },
+      }}
     >
       <ScrollTriggerSync />
       {children}
