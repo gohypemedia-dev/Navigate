@@ -65,7 +65,25 @@ export function Footer() {
                     rel="noreferrer"
                     className="link-underline hover:text-brand"
                   >
-                    {site.contact.address} (Map)
+                    {site.contact.address}
+                  </a>
+                  <a
+                    href={site.contact.officeMapUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Open Navigate Food Malls office in Google Maps"
+                    className="group relative mt-3 block h-28 w-full overflow-hidden rounded-sm border border-ink/15 bg-sand/40"
+                  >
+                    <iframe
+                      title="Navigate Food Malls Office Location"
+                      src={site.contact.officeMapEmbedUrl}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      className="pointer-events-none h-full w-full border-0 grayscale-[20%] transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <span className="absolute right-2 bottom-2 rounded-full bg-marble/95 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-ink shadow-sm backdrop-blur-sm">
+                      Open Map ↗
+                    </span>
                   </a>
                 </li>
               </ul>

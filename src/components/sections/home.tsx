@@ -598,7 +598,7 @@ export function FeaturedNetwork() {
   return (
     <section
       ref={sectionRef}
-      className="flex min-h-[100svh] flex-col justify-center overflow-hidden py-16 sm:block sm:min-h-0 sm:py-28 lg:py-40"
+      className="flex min-h-[100svh] flex-col justify-center overflow-hidden pt-16 pb-0 sm:block sm:min-h-0 sm:pt-28 sm:pb-0 lg:pt-40 lg:pb-0"
     >
       <div className="container-x">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:mb-14 sm:gap-6 md:flex-row md:items-end lg:mb-16 lg:gap-10">
@@ -635,7 +635,7 @@ export function FeaturedNetwork() {
         </div>
       </div>
 
-      <div className="mt-10 border-y border-ink/10 sm:mt-24 lg:mt-28">
+      <div className="mt-10 border-t border-ink/10 sm:mt-16 lg:mt-20">
         <FormatsMarquee />
       </div>
     </section>

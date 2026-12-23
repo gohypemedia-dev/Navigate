@@ -380,7 +380,7 @@ export function ProjectCard({ project, className, tall }: { project: Project; cl
 export function FormatsMarquee({ className }: { className?: string }) {
   const items = partnerBrands.length ? partnerBrands.map((b) => b.name) : formats
   return (
-    <Marquee className={cn("py-10", className)} duration={36}>
+    <Marquee className={cn("py-4", className)} duration={36}>
       {items.map((f) => (
         <span key={f} className="flex items-center gap-10 pr-10 fs-marquee font-medium tracking-[-0.03em] whitespace-nowrap">
           {f}

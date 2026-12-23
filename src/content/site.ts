@@ -24,8 +24,10 @@ export const site = {
     email: "partners@navigatefoodmalls.com", // TODO(client): confirm email ID
     phone: "+91 00000 00000", // TODO(client): confirm public business phone number
     whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "910000000000", // TODO(client): digits only, with country code
-    address: "Bengaluru, Karnataka, India",
+    address: "Navigate Food Malls · Bengaluru, Karnataka",
     officeMapUrl: "https://maps.app.goo.gl/JqWm5Dd4RygTEDG29",
+    officeMapEmbedUrl:
+      "https://maps.google.com/maps?q=Navigate+Food+Malls,+Mallikarjuna+Complex,+opp.+HMT+ground,+AK+Colony,+RT+Nagar,+Bengaluru,+Karnataka+560032&t=&z=15&ie=UTF8&iwloc=&output=embed",
   },
   social: [
     { label: "LinkedIn", href: "#" }, // TODO(client)

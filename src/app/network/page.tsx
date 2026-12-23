@@ -54,7 +54,7 @@ export default function NetworkPage() {
       </section>
 
       {/* Brand partnerships */}
-      <section className="overflow-hidden bg-ink py-28 text-paper lg:py-40">
+      <section className="overflow-hidden bg-ink pt-28 pb-0 text-paper lg:pt-40 lg:pb-0">
         <div className="container-x grid gap-16 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
             <SectionHeading tone="light" index="02" eyebrow={network.brands.eyebrow} title={network.brands.title} accent={["travel"]} />
@@ -69,7 +69,7 @@ export default function NetworkPage() {
             />
           </div>
         </div>
-        <div className="mt-24 border-y border-paper/10 text-paper/90">
+        <div className="mt-16 border-t border-paper/10 text-paper/90">
           <FormatsMarquee />
         </div>
       </section>
