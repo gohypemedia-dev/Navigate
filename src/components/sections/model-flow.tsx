@@ -110,16 +110,16 @@ function Connector() {
   return (
     <motion.div
       aria-hidden
-      className="relative flex items-center justify-center py-4 lg:w-14 lg:py-0"
+      className="relative flex items-center justify-center py-2.5 lg:w-7 lg:py-0"
       variants={{
         hidden: { opacity: 0, scale: 0.6 },
         show: { opacity: 1, scale: 1, transition: { duration: 0.6, ease: EASE } },
       }}
     >
       <span className="absolute inset-y-0 left-1/2 w-px bg-ink/15 lg:inset-x-0 lg:top-1/2 lg:left-0 lg:h-px lg:w-auto" />
-      <span className="relative flex size-10 items-center justify-center rounded-full bg-ink text-paper shadow-lg">
-        <ArrowDown className="size-4 lg:hidden" />
-        <ArrowRight className="hidden size-4 lg:block" />
+      <span className="relative flex size-6 items-center justify-center rounded-full bg-ink text-paper shadow-md">
+        <ArrowDown className="size-3 lg:hidden" />
+        <ArrowRight className="hidden size-3 lg:block" />
       </span>
     </motion.div>
   )

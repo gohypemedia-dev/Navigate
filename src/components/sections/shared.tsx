@@ -183,6 +183,9 @@ export function ProjectCard({ project, className, tall }: { project: Project; cl
           <div>
             <h3 className="text-lg font-semibold tracking-tight transition-colors group-hover:text-brand">{project.name}</h3>
             <p className="mt-1 text-sm text-taupe">{project.location}</p>
+            {project.brands && project.brands.length > 0 && (
+              <p className="mt-1.5 text-xs font-medium text-brand/90">{project.brands.join(" · ")}</p>
+            )}
           </div>
           <span className="mt-1 shrink-0 border-b border-current/30 pb-0.5 text-[11px] font-semibold tracking-[0.2em] text-taupe uppercase">
             {project.model}
@@ -224,13 +227,26 @@ export function ProjectCard({ project, className, tall }: { project: Project; cl
               </button>
 
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-sand">
-                <Image
-                  src={project.image}
-                  alt={project.name}
-                  fill
-                  sizes="(min-width: 768px) 672px, 100vw"
-                  className="object-cover"
-                />
+                {project.video ? (
+                  <video
+                    src={project.video}
+                    poster={project.image}
+                    controls
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <Image
+                    src={project.image}
+                    alt={project.name}
+                    fill
+                    sizes="(min-width: 768px) 672px, 100vw"
+                    className="object-cover"
+                  />
+                )}
                 <div className="absolute top-4 left-4 flex gap-2">
                   <span
                     className={cn(
@@ -259,8 +275,58 @@ export function ProjectCard({ project, className, tall }: { project: Project; cl
                   )}
                 </div>
 
+                {project.brands && project.brands.length > 0 && (
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {project.brands.map((b) => (
+                      <span
+                        key={b}
+                        className="rounded-full border border-brand/25 bg-brand/8 px-3 py-1 text-xs font-semibold text-brand"
+                      >
+                        {b}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
                 {project.summary && (
                   <p className="mt-6 text-base leading-relaxed text-ink/80">{project.summary}</p>
+                )}
+
+                {project.address && (
+                  <div className="mt-5 rounded-sm border border-ink/10 bg-sand/35 p-4 text-sm text-ink/80">
+                    <p className="text-[11px] font-semibold tracking-[0.16em] text-taupe uppercase">Address</p>
+                    <p className="mt-1 leading-relaxed">{project.address}</p>
+                  </div>
+                )}
+
+                {project.branches && project.branches.length > 1 && (
+                  <div className="mt-5 space-y-2">
+                    <p className="text-[11px] font-semibold tracking-[0.16em] text-taupe uppercase">Branches at this destination</p>
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {project.branches.map((br) => (
+                        <div key={br.name} className="overflow-hidden rounded-sm border border-ink/10">
+                          {br.image && (
+                            <div className="relative aspect-[16/9] w-full bg-sand">
+                              <Image src={br.image} alt={br.name} fill sizes="320px" className="object-cover" />
+                            </div>
+                          )}
+                          <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm">
+                            <span className="font-medium text-ink">{br.name}</span>
+                            {br.mapUrl && (
+                              <a
+                                href={br.mapUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-brand hover:underline"
+                              >
+                                Map <ArrowUpRight className="size-3.5" />
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 )}
 
                 {project.facilities && project.facilities.length > 0 && (
@@ -278,9 +344,20 @@ export function ProjectCard({ project, className, tall }: { project: Project; cl
                 )}
 
                 <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-ink/15 pt-6">
-                  <p className="text-xs text-taupe">
-                    Full address &amp; brand roster shared on enquiry.
-                  </p>
+                  {project.mapUrl ? (
+                    <a
+                      href={project.mapUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-brand hover:underline"
+                    >
+                      <MapPin className="size-3.5" /> Open in Google Maps <ArrowUpRight className="size-3.5" />
+                    </a>
+                  ) : (
+                    <p className="text-xs text-taupe">
+                      Site details &amp; brand roster available on enquiry.
+                    </p>
+                  )}
                   <ArrowLink href="/partner?type=brand" variant="dark">
                     Enquire for this site
                   </ArrowLink>
@@ -328,17 +405,17 @@ export function CtaBand({
   body?: string
 }) {
   return (
-    <section className="relative overflow-hidden bg-brand text-paper">
-      <div className="pointer-events-none absolute -top-1/2 -right-1/4 size-[80vw] rounded-full bg-brand-deep/60 blur-3xl" />
+    <section className="relative overflow-hidden border-t border-ink/10 bg-paper text-ink">
+      <div className="pointer-events-none absolute -top-1/2 -right-1/4 size-[80vw] rounded-full bg-sand/70 blur-3xl" />
       <div className="container-x relative grid gap-12 py-28 lg:grid-cols-12 lg:items-end lg:py-40">
         <h2 className="display fs-d2 lg:col-span-8">
           <RevealText as="span" text={title} className="block" />
-          <RevealText as="span" text={accent} className="block" wordClassName="serif-accent" delay={0.2} />
+          <RevealText as="span" text={accent} className="block text-brand" wordClassName="serif-accent" delay={0.2} />
         </h2>
         <div className="lg:col-span-4">
-          <p className="mb-8 max-w-sm text-lg leading-relaxed text-paper/80">{body}</p>
+          <p className="mb-8 max-w-sm text-lg leading-relaxed text-taupe">{body}</p>
           <div className="flex flex-wrap gap-3">
-            <ArrowLink href="/partner" variant="light">Partner With Us</ArrowLink>
+            <ArrowLink href="/partner" variant="brand">Partner With Us</ArrowLink>
           </div>
         </div>
       </div>

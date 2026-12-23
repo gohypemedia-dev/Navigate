@@ -33,6 +33,7 @@ export function Header() {
   }, [open, lenis])
 
   const solid = scrolled && !open
+  const darkContent = solid || open
   const links = navigation.filter((n) => n.href !== "/partner")
 
   return (
@@ -46,12 +47,16 @@ export function Header() {
         <div
           className={cn(
             "transition-[background-color,backdrop-filter,color,border-color] duration-500",
-            solid ? "border-b border-ink/10 bg-paper/85 text-ink backdrop-blur-xl" : "border-b border-transparent text-paper"
+            solid
+              ? "border-b border-ink/10 bg-marble/90 text-ink backdrop-blur-xl"
+              : open
+                ? "border-b border-transparent text-ink"
+                : "border-b border-transparent text-paper"
           )}
         >
           <div className={cn("container-x flex items-center justify-between transition-[height] duration-500", solid ? "h-[72px]" : "h-[92px]")}>
             <TransitionLink href="/" aria-label={`${site.name} — home`} className="relative z-10">
-              <Logo tone={solid ? "dark" : "light"} />
+              <Logo tone={darkContent ? "brand" : "light"} />
             </TransitionLink>
 
             <nav className="hidden items-center gap-10 lg:flex" aria-label="Primary">
@@ -104,7 +109,7 @@ function MenuOverlay({ pathname }: { pathname: string }) {
   return (
     <motion.div
       id="site-menu"
-      className="fixed inset-0 z-40 flex flex-col bg-ink text-paper"
+      className="bg-marble fixed inset-0 z-40 flex flex-col text-ink"
       initial={{ clipPath: "inset(0 0 100% 0)" }}
       animate={{ clipPath: "inset(0 0 0% 0)" }}
       exit={{ clipPath: "inset(0 0 100% 0)" }}
@@ -123,10 +128,10 @@ function MenuOverlay({ pathname }: { pathname: string }) {
                 href={item.href}
                 className={cn(
                   "group flex items-baseline gap-4 py-1 fs-menu leading-[1.05] font-medium tracking-[-0.03em]",
-                  pathname.startsWith(item.href) ? "text-paper" : "text-paper/55 hover:text-paper"
+                  pathname.startsWith(item.href) ? "text-brand" : "text-ink/55 hover:text-ink"
                 )}
               >
-                <span className="text-xs tracking-widest text-paper/40">0{i + 1}</span>
+                <span className="text-xs tracking-widest text-ink/40">0{i + 1}</span>
                 <span className="transition-transform duration-500 group-hover:translate-x-3">{item.label}</span>
               </TransitionLink>
             </motion.div>
@@ -134,7 +139,7 @@ function MenuOverlay({ pathname }: { pathname: string }) {
         ))}
       </nav>
       <motion.div
-        className="container-x flex flex-col gap-2 border-t border-paper/10 py-8 text-sm text-paper/60 sm:flex-row sm:justify-between"
+        className="container-x flex flex-col gap-2 border-t border-ink/10 py-8 text-sm text-ink/60 sm:flex-row sm:justify-between"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1, transition: { delay: 0.6 } }}
         exit={{ opacity: 0 }}

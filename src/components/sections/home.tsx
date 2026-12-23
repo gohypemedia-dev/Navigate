@@ -239,10 +239,10 @@ export function Concept() {
           {/* mobile photo directly after title */}
           <div className="mt-8 lg:hidden">
             <ParallaxImage
-              src={concept.image}
-              alt="Navigate Food Malls flagship highway restaurant destination"
+              src={concept.imageSecondary}
+              alt="Navigate Food Malls Devanahalli featuring Empire Restaurant and Starbucks"
               reveal
-              className="aspect-[16/10] w-full rounded-sm"
+              className="aspect-[4/3] w-full rounded-sm"
               sizes="100vw"
             />
           </div>
@@ -264,12 +264,18 @@ export function Concept() {
         </div>
 
         <div className="relative hidden lg:col-span-6 lg:col-start-7 lg:block">
-          <ParallaxImage src={concept.image} alt="Navigate Food Malls flagship highway restaurant destination" reveal className="aspect-[4/5] w-full" sizes="(min-width:1024px) 50vw, 100vw" />
+          <ParallaxImage
+            src={concept.image}
+            alt="Navigate Food Malls Channapatna illuminated highway destination"
+            reveal
+            className="aspect-[3/4] w-full"
+            sizes="(min-width:1024px) 50vw, 100vw"
+          />
           <ParallaxImage
             src={concept.imageSecondary}
-            alt="Aerial night view of an operational Navigate Food Malls destination"
+            alt="Navigate Food Malls Devanahalli featuring Empire Restaurant and Starbucks"
             speed={20}
-            className="absolute -bottom-16 -left-6 hidden aspect-square w-[42%] border-[10px] border-paper shadow-2xl sm:block lg:-left-24"
+            className="absolute -bottom-12 -left-6 hidden aspect-[4/3] w-[48%] border-[10px] border-paper shadow-2xl sm:block lg:-left-20"
             sizes="25vw"
           />
         </div>
@@ -498,13 +504,28 @@ export function Models() {
             >
               <TransitionLink href="/network" className="group block">
                 <div className="relative overflow-hidden rounded-sm lg:rounded-none">
-                  <ParallaxImage
-                    src={m.image}
-                    alt={m.title}
-                    className="aspect-[16/10] w-full sm:aspect-[4/3] lg:aspect-[5/6]"
-                    sizes="(min-width:768px) 50vw, 100vw"
-                    imgClassName="transition-transform duration-[1.6s] ease-[var(--ease-out-expo)] group-hover:scale-105"
-                  />
+                  {m.video ? (
+                    <div className="relative aspect-video w-full overflow-hidden bg-ink-soft">
+                      <video
+                        src={m.video}
+                        poster={m.image}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        className="h-full w-full object-cover transition-transform duration-[1.6s] ease-[var(--ease-out-expo)] group-hover:scale-105"
+                      />
+                    </div>
+                  ) : (
+                    <ParallaxImage
+                      src={m.image}
+                      alt={m.title}
+                      className="aspect-[16/10] w-full sm:aspect-[4/3] lg:aspect-[5/6]"
+                      sizes="(min-width:768px) 50vw, 100vw"
+                      imgClassName="transition-transform duration-[1.6s] ease-[var(--ease-out-expo)] group-hover:scale-105"
+                    />
+                  )}
                   <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-t from-ink/85 via-ink/15 to-transparent lg:block" />
                   <div className="absolute inset-x-0 bottom-0 hidden p-10 lg:block">
                     <div className="mb-4 flex flex-wrap items-center gap-3">

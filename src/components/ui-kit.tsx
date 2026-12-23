@@ -5,8 +5,34 @@ import { ArrowUpRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { TransitionLink } from "@/components/transition-link"
 
-/* Brand logo — white artwork, recoloured to ink with a CSS filter. */
-export function Logo({ tone = "light", className }: { tone?: "light" | "dark"; className?: string }) {
+/* Brand logo — white artwork, recoloured to ink or brand maroon with CSS. */
+export function Logo({
+  tone = "light",
+  className,
+}: {
+  tone?: "light" | "dark" | "brand"
+  className?: string
+}) {
+  if (tone === "brand") {
+    return (
+      <span
+        role="img"
+        aria-label="Navigate Food Malls"
+        className={cn("block aspect-[2092/608] w-[156px] bg-brand sm:w-[184px]", className)}
+        style={{
+          maskImage: "url(/brand/logo-white.png)",
+          WebkitMaskImage: "url(/brand/logo-white.png)",
+          maskSize: "contain",
+          WebkitMaskSize: "contain",
+          maskRepeat: "no-repeat",
+          WebkitMaskRepeat: "no-repeat",
+          maskPosition: "center",
+          WebkitMaskPosition: "center",
+        }}
+      />
+    )
+  }
+
   return (
     <Image
       src="/brand/logo-white.png"

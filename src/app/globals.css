@@ -18,6 +18,7 @@
   --color-ink: #0f0e0d;
   --color-ink-soft: #1c1a18;
   --color-paper: #f5f1eb;
+  --color-marble: #faf8f5;
   --color-sand: #e8e1d6;
   --color-stone: #b9afa2;
   --color-taupe: #7d746a;
@@ -108,6 +109,13 @@
   .hairline {
     @apply h-px w-full bg-current opacity-15;
   }
+  .bg-marble {
+    background-color: #faf8f5;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 15% 10%, rgb(255 255 255 / 0.9), transparent 65%),
+      radial-gradient(ellipse 70% 55% at 85% 85%, rgb(232 225 214 / 0.55), transparent 60%),
+      linear-gradient(125deg, rgb(255 255 255 / 0.7) 0%, rgb(242 237 229 / 0.45) 42%, rgb(250 248 245 / 0.8) 68%, rgb(228 220 208 / 0.35) 100%);
+  }
 }
 
 /* ------------------------------------------------------------------
@@ -129,6 +137,27 @@
 /* Never allow sideways scrolling (clip keeps position: sticky working) */
 html, body {
   overflow-x: clip;
+}
+
+/* Custom themed scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-brand) var(--color-marble);
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-marble);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand);
+  border-radius: 9999px;
+  border: 2px solid var(--color-marble);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-deep);
 }
 
 /* Animated underline used by text links */

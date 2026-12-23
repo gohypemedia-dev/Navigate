@@ -1,6 +1,5 @@
 "use client"
 
-import Image from "next/image"
 import { usePathname, useRouter } from "next/navigation"
 import { animate } from "framer-motion"
 import { useLenis } from "lenis/react"
@@ -13,6 +12,7 @@ import {
   useState,
 } from "react"
 import { ScrollTrigger } from "@/lib/gsap"
+import { Logo } from "@/components/ui-kit"
 
 type Ctx = {
   /** Navigate with the curtain transition. */
@@ -131,21 +131,14 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
       {children}
 
       <div aria-hidden className="pointer-events-none fixed inset-0 z-[100]">
-        <div ref={brandRef} className="pointer-events-auto absolute inset-0 bg-brand will-change-transform">
+        <div ref={brandRef} className="bg-marble pointer-events-auto absolute inset-0 will-change-transform">
           <div className="absolute inset-0 flex items-center justify-center">
             <div ref={markRef} className="flex flex-col items-center gap-6">
-              <Image
-                src="/brand/logo-white.png"
-                alt=""
-                width={523}
-                height={152}
-                className="h-auto w-[220px] sm:w-[280px]"
-                preload
-              />
+              <Logo tone="brand" className="w-[220px] sm:w-[280px]" />
             </div>
           </div>
         </div>
-        <div ref={inkRef} className="absolute inset-0 bg-ink will-change-transform" style={{ zIndex: -1 }} />
+        <div ref={inkRef} className="absolute inset-0 bg-sand will-change-transform" style={{ zIndex: -1 }} />
       </div>
     </TransitionContext.Provider>
   )
